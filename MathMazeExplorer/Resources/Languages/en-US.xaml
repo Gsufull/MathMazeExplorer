@@ -1,0 +1,212 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- ═════════════════════ ENGLISH LANGUAGE ═════════════════════ -->
+
+    <s:String x:Key="App_Title"         xmlns:s="clr-namespace:System;assembly=mscorlib">MathMaze: The Knowledge Labyrinth</s:String>
+    <s:String x:Key="Btn_Login"         xmlns:s="clr-namespace:System;assembly=mscorlib">Sign In</s:String>
+    <s:String x:Key="Btn_Register"      xmlns:s="clr-namespace:System;assembly=mscorlib">Register</s:String>
+    <s:String x:Key="Btn_Logout"        xmlns:s="clr-namespace:System;assembly=mscorlib">Sign Out</s:String>
+    <s:String x:Key="Btn_Back"          xmlns:s="clr-namespace:System;assembly=mscorlib">← Back</s:String>
+    <s:String x:Key="Btn_Save"          xmlns:s="clr-namespace:System;assembly=mscorlib">Save</s:String>
+    <s:String x:Key="Btn_Delete"        xmlns:s="clr-namespace:System;assembly=mscorlib">Delete</s:String>
+    <s:String x:Key="Btn_Cancel"        xmlns:s="clr-namespace:System;assembly=mscorlib">Cancel</s:String>
+    <s:String x:Key="Btn_Refresh"       xmlns:s="clr-namespace:System;assembly=mscorlib">Refresh</s:String>
+    <s:String x:Key="Btn_Export"        xmlns:s="clr-namespace:System;assembly=mscorlib">Export</s:String>
+    <s:String x:Key="Btn_Import"        xmlns:s="clr-namespace:System;assembly=mscorlib">Import</s:String>
+    <s:String x:Key="Btn_Play"          xmlns:s="clr-namespace:System;assembly=mscorlib">Play 🎮</s:String>
+    <s:String x:Key="Btn_Submit"        xmlns:s="clr-namespace:System;assembly=mscorlib">Submit ✅</s:String>
+    <s:String x:Key="Btn_Skip"         xmlns:s="clr-namespace:System;assembly=mscorlib">Skip ⚠️</s:String>
+    <s:String x:Key="Btn_AddLevel"      xmlns:s="clr-namespace:System;assembly=mscorlib">+ New Level</s:String>
+    <s:String x:Key="Lbl_Login"         xmlns:s="clr-namespace:System;assembly=mscorlib">Username</s:String>
+    <s:String x:Key="Lbl_Password"      xmlns:s="clr-namespace:System;assembly=mscorlib">Password</s:String>
+    <s:String x:Key="Lbl_ConfirmPwd"    xmlns:s="clr-namespace:System;assembly=mscorlib">Confirm Password</s:String>
+    <s:String x:Key="Lbl_AgeGroup"      xmlns:s="clr-namespace:System;assembly=mscorlib">Age Group</s:String>
+    <s:String x:Key="Lbl_Score"         xmlns:s="clr-namespace:System;assembly=mscorlib">Score</s:String>
+    <s:String x:Key="Lbl_Time"          xmlns:s="clr-namespace:System;assembly=mscorlib">Time</s:String>
+    <s:String x:Key="Lbl_Moves"         xmlns:s="clr-namespace:System;assembly=mscorlib">Moves</s:String>
+    <s:String x:Key="Lbl_Search"        xmlns:s="clr-namespace:System;assembly=mscorlib">🔍 Search...</s:String>
+    <s:String x:Key="Lbl_Filter"        xmlns:s="clr-namespace:System;assembly=mscorlib">Filter</s:String>
+    <s:String x:Key="Lbl_PageSize"      xmlns:s="clr-namespace:System;assembly=mscorlib">Per page:</s:String>
+    <s:String x:Key="Tab_Users"         xmlns:s="clr-namespace:System;assembly=mscorlib">👥 Users</s:String>
+    <s:String x:Key="Tab_Levels"        xmlns:s="clr-namespace:System;assembly=mscorlib">🗺 Levels</s:String>
+    <s:String x:Key="Tab_Puzzles"       xmlns:s="clr-namespace:System;assembly=mscorlib">🧩 Puzzles</s:String>
+    <s:String x:Key="Tab_Generator"     xmlns:s="clr-namespace:System;assembly=mscorlib">✨ Generator</s:String>
+    <s:String x:Key="Nav_Dashboard"     xmlns:s="clr-namespace:System;assembly=mscorlib">🏠 Dashboard</s:String>
+    <s:String x:Key="Nav_AdminPanel"    xmlns:s="clr-namespace:System;assembly=mscorlib">⚙️ Admin Panel</s:String>
+    <s:String x:Key="Nav_SelectLevel"   xmlns:s="clr-namespace:System;assembly=mscorlib">🗺 Select Level</s:String>
+    <s:String x:Key="Msg_Loading"       xmlns:s="clr-namespace:System;assembly=mscorlib">Loading...</s:String>
+    <s:String x:Key="Msg_NoData"        xmlns:s="clr-namespace:System;assembly=mscorlib">No results found</s:String>
+    <s:String x:Key="Puzzle_Title"      xmlns:s="clr-namespace:System;assembly=mscorlib">🔐 Gate Locked!</s:String>
+    <s:String x:Key="Puzzle_Prompt"     xmlns:s="clr-namespace:System;assembly=mscorlib">Solve the puzzle to proceed:</s:String>
+    <s:String x:Key="Puzzle_YourAnswer" xmlns:s="clr-namespace:System;assembly=mscorlib">Your answer:</s:String>
+    <s:String x:Key="Help_Title"        xmlns:s="clr-namespace:System;assembly=mscorlib">📖 Game Rules</s:String>
+    <s:String x:Key="Help_Text"         xmlns:s="clr-namespace:System;assembly=mscorlib">🎮 MathMaze — Knowledge Labyrinth&#10;&#10;• Move with Arrow Keys or WASD&#10;• ❓ — Math gate: solve puzzle to pass&#10;• 🗝 — Collect key to open 🔒 doors&#10;• 🏁 — Reach the finish line&#10;• F1 — this help | Esc — back | Enter — confirm</s:String>
+    <s:String x:Key="Theme_Dark"        xmlns:s="clr-namespace:System;assembly=mscorlib">🌙 Dark Theme</s:String>
+    <s:String x:Key="Theme_Light"       xmlns:s="clr-namespace:System;assembly=mscorlib">☀️ Light Theme</s:String>
+    <s:String x:Key="Lang_UA"           xmlns:s="clr-namespace:System;assembly=mscorlib">🇺🇦 UA</s:String>
+    <s:String x:Key="Lang_EN"           xmlns:s="clr-namespace:System;assembly=mscorlib">🇬🇧 EN</s:String>
+    <s:String x:Key="Col_Login"         xmlns:s="clr-namespace:System;assembly=mscorlib">Username</s:String>
+    <s:String x:Key="Col_Role"          xmlns:s="clr-namespace:System;assembly=mscorlib">Role</s:String>
+    <s:String x:Key="Col_AgeGroup"      xmlns:s="clr-namespace:System;assembly=mscorlib">Age Group</s:String>
+    <s:String x:Key="Col_TotalScore"    xmlns:s="clr-namespace:System;assembly=mscorlib">Total Score</s:String>
+    <s:String x:Key="Col_CreatedAt"     xmlns:s="clr-namespace:System;assembly=mscorlib">Registered At</s:String>
+    <s:String x:Key="Col_LevelName"     xmlns:s="clr-namespace:System;assembly=mscorlib">Level Name</s:String>
+    <s:String x:Key="Col_GridSize"      xmlns:s="clr-namespace:System;assembly=mscorlib">Grid Size</s:String>
+    <s:String x:Key="Col_Reward"        xmlns:s="clr-namespace:System;assembly=mscorlib">Reward</s:String>
+    <s:String x:Key="Col_Question"      xmlns:s="clr-namespace:System;assembly=mscorlib">Question</s:String>
+    <s:String x:Key="Col_Answer"        xmlns:s="clr-namespace:System;assembly=mscorlib">Answer</s:String>
+    <s:String x:Key="Col_Difficulty"    xmlns:s="clr-namespace:System;assembly=mscorlib">Difficulty</s:String>
+    <s:String x:Key="Col_Points"        xmlns:s="clr-namespace:System;assembly=mscorlib">Points</s:String>
+    <s:String x:Key="AgeGroup_Kids"     xmlns:s="clr-namespace:System;assembly=mscorlib">Kids (6–10)</s:String>
+    <s:String x:Key="AgeGroup_Teens"    xmlns:s="clr-namespace:System;assembly=mscorlib">Teens (11–16)</s:String>
+    <s:String x:Key="AgeGroup_Adults"   xmlns:s="clr-namespace:System;assembly=mscorlib">Adults (17+)</s:String>
+
+    <!-- Main window -->
+    <s:String x:Key="Main_AppIcon"       xmlns:s="clr-namespace:System;assembly=mscorlib">🧩</s:String>
+    <s:String x:Key="Main_AppName"       xmlns:s="clr-namespace:System;assembly=mscorlib">MathMaze</s:String>
+    <s:String x:Key="Main_AppSubtitle"   xmlns:s="clr-namespace:System;assembly=mscorlib">Knowledge Labyrinth</s:String>
+    <s:String x:Key="Lang_UA_ToolTip"    xmlns:s="clr-namespace:System;assembly=mscorlib">Ukrainian language</s:String>
+    <s:String x:Key="Lang_EN_ToolTip"    xmlns:s="clr-namespace:System;assembly=mscorlib">English language</s:String>
+
+    <!-- Navigation and Dashboard -->
+    <s:String x:Key="Nav_Play"           xmlns:s="clr-namespace:System;assembly=mscorlib">Play</s:String>
+    <s:String x:Key="Nav_Stats"          xmlns:s="clr-namespace:System;assembly=mscorlib">Stats</s:String>
+    <s:String x:Key="Role_Player"        xmlns:s="clr-namespace:System;assembly=mscorlib">Player</s:String>
+    <s:String x:Key="Role_Admin"         xmlns:s="clr-namespace:System;assembly=mscorlib">Administrator</s:String>
+    <s:String x:Key="Dashboard_Title"    xmlns:s="clr-namespace:System;assembly=mscorlib">Player Dashboard</s:String>
+    <s:String x:Key="Dashboard_WelcomePrefix" xmlns:s="clr-namespace:System;assembly=mscorlib">Welcome, </s:String>
+    <s:String x:Key="Dashboard_Profile"  xmlns:s="clr-namespace:System;assembly=mscorlib">Profile</s:String>
+    <s:String x:Key="Dashboard_QuickStart" xmlns:s="clr-namespace:System;assembly=mscorlib">Ready for a new maze?</s:String>
+    <s:String x:Key="Dashboard_QuickStartText" xmlns:s="clr-namespace:System;assembly=mscorlib">Choose an available level, solve math tasks, and earn points for each run.</s:String>
+    <s:String x:Key="Dashboard_PlayNow"  xmlns:s="clr-namespace:System;assembly=mscorlib">Start Game</s:String>
+    <s:String x:Key="Dashboard_TotalScore" xmlns:s="clr-namespace:System;assembly=mscorlib">Total Score</s:String>
+    <s:String x:Key="Dashboard_AvailableLevels" xmlns:s="clr-namespace:System;assembly=mscorlib">Available Levels</s:String>
+    <s:String x:Key="Dashboard_CompletedLevels" xmlns:s="clr-namespace:System;assembly=mscorlib">Completed Levels</s:String>
+    <s:String x:Key="Dashboard_BestScore" xmlns:s="clr-namespace:System;assembly=mscorlib">Best Score</s:String>
+    <s:String x:Key="Dashboard_Role"     xmlns:s="clr-namespace:System;assembly=mscorlib">Role</s:String>
+    <s:String x:Key="Dashboard_AgeGroup" xmlns:s="clr-namespace:System;assembly=mscorlib">Age Group</s:String>
+    <s:String x:Key="Dashboard_PlayedSessions" xmlns:s="clr-namespace:System;assembly=mscorlib">Played Sessions</s:String>
+    <s:String x:Key="Dashboard_StatsTitle" xmlns:s="clr-namespace:System;assembly=mscorlib">Learning Progress</s:String>
+    <s:String x:Key="Dashboard_StatsSubtitle" xmlns:s="clr-namespace:System;assembly=mscorlib">A short summary of results across all played sessions.</s:String>
+    <s:String x:Key="Dashboard_Progress" xmlns:s="clr-namespace:System;assembly=mscorlib">Level Progress</s:String>
+    <s:String x:Key="Dashboard_PercentSuffix" xmlns:s="clr-namespace:System;assembly=mscorlib">%</s:String>
+    <s:String x:Key="Dashboard_LastScore" xmlns:s="clr-namespace:System;assembly=mscorlib">Last Score</s:String>
+    <s:String x:Key="Auth_Or"            xmlns:s="clr-namespace:System;assembly=mscorlib">or</s:String>
+    <s:String x:Key="Auth_CreateAccount" xmlns:s="clr-namespace:System;assembly=mscorlib">Create an account</s:String>
+    <s:String x:Key="Auth_HaveAccount"   xmlns:s="clr-namespace:System;assembly=mscorlib">I already have an account</s:String>
+    <s:String x:Key="Register_Title"     xmlns:s="clr-namespace:System;assembly=mscorlib">Registration</s:String>
+    <s:String x:Key="Register_Subtitle"  xmlns:s="clr-namespace:System;assembly=mscorlib">Create your account</s:String>
+    <s:String x:Key="LevelSelect_Greeting" xmlns:s="clr-namespace:System;assembly=mscorlib">Hello, </s:String>
+    <s:String x:Key="LevelSelect_Subtitle" xmlns:s="clr-namespace:System;assembly=mscorlib">Choose a level and start playing</s:String>
+    <s:String x:Key="LevelSelect_TotalScorePrefix" xmlns:s="clr-namespace:System;assembly=mscorlib">Total score: </s:String>
+    <s:String x:Key="LevelSelect_Progress" xmlns:s="clr-namespace:System;assembly=mscorlib">My Progress</s:String>
+    <s:String x:Key="LevelSelect_NoLevels" xmlns:s="clr-namespace:System;assembly=mscorlib">No levels are available for your age group</s:String>
+    <s:String x:Key="LevelSelect_Selected" xmlns:s="clr-namespace:System;assembly=mscorlib">Selected: </s:String>
+    <s:String x:Key="LevelSelect_StartGame" xmlns:s="clr-namespace:System;assembly=mscorlib">Start Game</s:String>
+    <s:String x:Key="Admin_Subtitle"     xmlns:s="clr-namespace:System;assembly=mscorlib">Manage game data</s:String>
+    <s:String x:Key="Pager_Prev"         xmlns:s="clr-namespace:System;assembly=mscorlib">◀</s:String>
+    <s:String x:Key="Pager_Next"         xmlns:s="clr-namespace:System;assembly=mscorlib">▶</s:String>
+    <s:String x:Key="Maze_Stats"         xmlns:s="clr-namespace:System;assembly=mscorlib">📊 Stats</s:String>
+    <s:String x:Key="Maze_Controls"      xmlns:s="clr-namespace:System;assembly=mscorlib">🎮 Controls</s:String>
+    <s:String x:Key="Maze_Legend"        xmlns:s="clr-namespace:System;assembly=mscorlib">📖 Legend</s:String>
+    <s:String x:Key="Move_Up"            xmlns:s="clr-namespace:System;assembly=mscorlib">↑</s:String>
+    <s:String x:Key="Move_Left"          xmlns:s="clr-namespace:System;assembly=mscorlib">←</s:String>
+    <s:String x:Key="Move_Right"         xmlns:s="clr-namespace:System;assembly=mscorlib">→</s:String>
+    <s:String x:Key="Move_Down"          xmlns:s="clr-namespace:System;assembly=mscorlib">↓</s:String>
+    <s:String x:Key="Legend_Player"      xmlns:s="clr-namespace:System;assembly=mscorlib"> — Player</s:String>
+    <s:String x:Key="Legend_Puzzle"      xmlns:s="clr-namespace:System;assembly=mscorlib"> — Puzzle</s:String>
+    <s:String x:Key="Legend_Finish"      xmlns:s="clr-namespace:System;assembly=mscorlib"> — Finish</s:String>
+    <s:String x:Key="Legend_Key"         xmlns:s="clr-namespace:System;assembly=mscorlib"> — Key</s:String>
+    <s:String x:Key="Legend_Door"        xmlns:s="clr-namespace:System;assembly=mscorlib"> — Locked door</s:String>
+
+    <!-- Icons -->
+    <s:String x:Key="Icon_Play"          xmlns:s="clr-namespace:System;assembly=mscorlib">▶</s:String>
+    <s:String x:Key="Icon_Stats"         xmlns:s="clr-namespace:System;assembly=mscorlib">📊</s:String>
+    <s:String x:Key="Icon_Admin"         xmlns:s="clr-namespace:System;assembly=mscorlib">⚙</s:String>
+    <s:String x:Key="Icon_Logout"        xmlns:s="clr-namespace:System;assembly=mscorlib">⏻</s:String>
+    <s:String x:Key="Icon_Score"         xmlns:s="clr-namespace:System;assembly=mscorlib">★</s:String>
+    <s:String x:Key="Icon_Level"         xmlns:s="clr-namespace:System;assembly=mscorlib">▦</s:String>
+    <s:String x:Key="Icon_Completed"     xmlns:s="clr-namespace:System;assembly=mscorlib">✓</s:String>
+    <s:String x:Key="Icon_Best"          xmlns:s="clr-namespace:System;assembly=mscorlib">◆</s:String>
+    <s:String x:Key="Icon_User"          xmlns:s="clr-namespace:System;assembly=mscorlib">👤</s:String>
+    <s:String x:Key="Icon_Key"           xmlns:s="clr-namespace:System;assembly=mscorlib">🔑</s:String>
+    <s:String x:Key="Icon_Lock"          xmlns:s="clr-namespace:System;assembly=mscorlib">🔒</s:String>
+    <s:String x:Key="Icon_Register"      xmlns:s="clr-namespace:System;assembly=mscorlib">📝</s:String>
+    <s:String x:Key="Icon_Wave"          xmlns:s="clr-namespace:System;assembly=mscorlib">👋</s:String>
+    <s:String x:Key="Icon_Kids"          xmlns:s="clr-namespace:System;assembly=mscorlib">🧒</s:String>
+    <s:String x:Key="Icon_Teens"         xmlns:s="clr-namespace:System;assembly=mscorlib">🧑</s:String>
+    <s:String x:Key="Icon_Adults"        xmlns:s="clr-namespace:System;assembly=mscorlib">👨</s:String>
+    <s:String x:Key="Icon_Trophy"        xmlns:s="clr-namespace:System;assembly=mscorlib">🏆</s:String>
+    <s:String x:Key="Icon_Time"          xmlns:s="clr-namespace:System;assembly=mscorlib">⏱</s:String>
+    <s:String x:Key="Icon_Moves"         xmlns:s="clr-namespace:System;assembly=mscorlib">👣</s:String>
+    <s:String x:Key="Legend_PlayerIcon"  xmlns:s="clr-namespace:System;assembly=mscorlib">🧑</s:String>
+    <s:String x:Key="Legend_PuzzleIcon"  xmlns:s="clr-namespace:System;assembly=mscorlib">❓</s:String>
+    <s:String x:Key="Legend_FinishIcon"  xmlns:s="clr-namespace:System;assembly=mscorlib">🏁</s:String>
+    <s:String x:Key="Legend_KeyIcon"     xmlns:s="clr-namespace:System;assembly=mscorlib">🗝</s:String>
+    <s:String x:Key="Legend_DoorIcon"    xmlns:s="clr-namespace:System;assembly=mscorlib">🔒</s:String>
+
+    <!-- Labyrinth Editor -->
+    <s:String x:Key="Tab_Editor"          xmlns:s="clr-namespace:System;assembly=mscorlib">🗺 Editor</s:String>
+    <s:String x:Key="Editor_Title"        xmlns:s="clr-namespace:System;assembly=mscorlib">Labyrinth Editor</s:String>
+    <s:String x:Key="Editor_Subtitle"     xmlns:s="clr-namespace:System;assembly=mscorlib">Click cells to cycle type — S→G→P→K→D→W→empty</s:String>
+    <s:String x:Key="Editor_BtnNew"       xmlns:s="clr-namespace:System;assembly=mscorlib">+ New</s:String>
+    <s:String x:Key="Editor_BtnFillBorder" xmlns:s="clr-namespace:System;assembly=mscorlib">Fill border with walls</s:String>
+    <s:String x:Key="Editor_BtnClear"     xmlns:s="clr-namespace:System;assembly=mscorlib">Clear grid</s:String>
+    <s:String x:Key="Editor_Properties"   xmlns:s="clr-namespace:System;assembly=mscorlib">Level Properties</s:String>
+    <s:String x:Key="Editor_Legend"       xmlns:s="clr-namespace:System;assembly=mscorlib">Click Legend</s:String>
+    <s:String x:Key="Editor_LegendWall"   xmlns:s="clr-namespace:System;assembly=mscorlib">W — Wall</s:String>
+    <s:String x:Key="Editor_LegendStart"  xmlns:s="clr-namespace:System;assembly=mscorlib">S — Start</s:String>
+    <s:String x:Key="Editor_LegendGoal"   xmlns:s="clr-namespace:System;assembly=mscorlib">G — Goal</s:String>
+    <s:String x:Key="Editor_LegendPuzzle" xmlns:s="clr-namespace:System;assembly=mscorlib">P — Puzzle Gate</s:String>
+    <s:String x:Key="Editor_LegendKey"    xmlns:s="clr-namespace:System;assembly=mscorlib">K — Key</s:String>
+    <s:String x:Key="Editor_LegendDoor"   xmlns:s="clr-namespace:System;assembly=mscorlib">D — Locked Door</s:String>
+    <s:String x:Key="Editor_LegendEmpty"  xmlns:s="clr-namespace:System;assembly=mscorlib">  — Empty (passage)</s:String>
+
+    <!-- About -->
+    <s:String x:Key="About_Title"         xmlns:s="clr-namespace:System;assembly=mscorlib">About</s:String>
+    <s:String x:Key="About_Version"       xmlns:s="clr-namespace:System;assembly=mscorlib">Version</s:String>
+    <s:String x:Key="About_Build"         xmlns:s="clr-namespace:System;assembly=mscorlib">Year</s:String>
+    <s:String x:Key="About_DotNet"        xmlns:s="clr-namespace:System;assembly=mscorlib">.NET Runtime</s:String>
+    <s:String x:Key="About_DescTitle"     xmlns:s="clr-namespace:System;assembly=mscorlib">Description</s:String>
+    <s:String x:Key="About_Desc"          xmlns:s="clr-namespace:System;assembly=mscorlib">MathMaze is an educational maze game. Navigate levels, solve math puzzles, collect points and achievements. Supports age groups: Kids, Teens, Adults.</s:String>
+    <s:String x:Key="About_KeysTitle"     xmlns:s="clr-namespace:System;assembly=mscorlib">Keyboard Shortcuts</s:String>
+
+    <!-- Misc missing keys -->
+    <s:String x:Key="Btn_OK"             xmlns:s="clr-namespace:System;assembly=mscorlib">OK</s:String>
+    <s:String x:Key="Btn_Close"          xmlns:s="clr-namespace:System;assembly=mscorlib">Close</s:String>
+    <s:String x:Key="Btn_Generate"       xmlns:s="clr-namespace:System;assembly=mscorlib">✨ Generate Level</s:String>
+    <s:String x:Key="Msg_DialogOk"       xmlns:s="clr-namespace:System;assembly=mscorlib">OK</s:String>
+    <s:String x:Key="Msg_ConfirmDelete"  xmlns:s="clr-namespace:System;assembly=mscorlib">Are you sure you want to delete?</s:String>
+    <s:String x:Key="Lbl_LevelName"      xmlns:s="clr-namespace:System;assembly=mscorlib">Level Name</s:String>
+    <s:String x:Key="Lbl_Width"          xmlns:s="clr-namespace:System;assembly=mscorlib">Width</s:String>
+    <s:String x:Key="Lbl_Height"         xmlns:s="clr-namespace:System;assembly=mscorlib">Height</s:String>
+    <s:String x:Key="Lbl_PuzzleCount"    xmlns:s="clr-namespace:System;assembly=mscorlib">Puzzle Count</s:String>
+    <s:String x:Key="Lbl_KeyCount"       xmlns:s="clr-namespace:System;assembly=mscorlib">Keys</s:String>
+    <s:String x:Key="Lbl_DoorCount"      xmlns:s="clr-namespace:System;assembly=mscorlib">Doors</s:String>
+    <s:String x:Key="Lbl_Achievements"   xmlns:s="clr-namespace:System;assembly=mscorlib">Achievements</s:String>
+    <s:String x:Key="Admin_GenTitle"     xmlns:s="clr-namespace:System;assembly=mscorlib">Level Generator</s:String>
+    <s:String x:Key="Admin_GenSubtitle"  xmlns:s="clr-namespace:System;assembly=mscorlib">Auto-generate maze using Recursive Backtracker algorithm</s:String>
+    <s:String x:Key="Dashboard_Subtitle" xmlns:s="clr-namespace:System;assembly=mscorlib">Your progress and results</s:String>
+    <s:String x:Key="Dashboard_Achievements" xmlns:s="clr-namespace:System;assembly=mscorlib">My Achievements 🏆</s:String>
+    <s:String x:Key="Dashboard_NoAchievements" xmlns:s="clr-namespace:System;assembly=mscorlib">No achievements yet. Play to unlock!</s:String>
+    <s:String x:Key="Nav_Profile"        xmlns:s="clr-namespace:System;assembly=mscorlib">Profile</s:String>
+    <s:String x:Key="Nav_Leaderboard"    xmlns:s="clr-namespace:System;assembly=mscorlib">Leaderboard</s:String>
+    <s:String x:Key="Puzzle_Placeholder" xmlns:s="clr-namespace:System;assembly=mscorlib">Enter number...</s:String>
+    <s:String x:Key="Icon_Home"          xmlns:s="clr-namespace:System;assembly=mscorlib">🏠</s:String>
+    <s:String x:Key="Icon_Profile"       xmlns:s="clr-namespace:System;assembly=mscorlib">👤</s:String>
+    <s:String x:Key="Icon_Leaderboard"   xmlns:s="clr-namespace:System;assembly=mscorlib">🏅</s:String>
+    <s:String x:Key="Icon_Settings"      xmlns:s="clr-namespace:System;assembly=mscorlib">⚙️</s:String>
+    <s:String x:Key="Icon_Spinner"       xmlns:s="clr-namespace:System;assembly=mscorlib">⏳</s:String>
+    <!-- Daily Math Fact -->
+    <s:String x:Key="Dashboard_DailyFactTitle"   xmlns:s="clr-namespace:System;assembly=mscorlib">Math Fact of the Day 💡</s:String>
+    <s:String x:Key="MathFact_0" xmlns:s="clr-namespace:System;assembly=mscorlib">The number 0 was invented in ancient India by mathematician Aryabhata and symbolized void.</s:String>
+    <s:String x:Key="MathFact_1" xmlns:s="clr-namespace:System;assembly=mscorlib">The word 'hundred' comes from the Old Norse 'hundrath', which actually meant 120, not 100!</s:String>
+    <s:String x:Key="MathFact_2" xmlns:s="clr-namespace:System;assembly=mscorlib">The Golden Ratio (Phi) is about 1.618 and appears everywhere: from snail shells to spiral galaxies.</s:String>
+    <s:String x:Key="MathFact_3" xmlns:s="clr-namespace:System;assembly=mscorlib">The sum of numbers on opposite sides of a standard gaming die always equals 7.</s:String>
+    <s:String x:Key="MathFact_4" xmlns:s="clr-namespace:System;assembly=mscorlib">Pi (3.14159...) is an irrational number, meaning its decimal representation never ends or repeats.</s:String>
+    <s:String x:Key="MathFact_5" xmlns:s="clr-namespace:System;assembly=mscorlib">Mathematician Rene Descartes invented the coordinate grid system while watching a fly on the ceiling.</s:String>
+    <s:String x:Key="MathFact_6" xmlns:s="clr-namespace:System;assembly=mscorlib">The number 9 is magical: if you multiply any number by 9, the sum of the digits of the result is always a multiple of 9.</s:String>
+    <s:String x:Key="MathFact_7" xmlns:s="clr-namespace:System;assembly=mscorlib">The word 'googol' (1 followed by 100 zeros) inspired the name of the search engine Google.</s:String>
+    <s:String x:Key="MathFact_8" xmlns:s="clr-namespace:System;assembly=mscorlib">All triangles have internal angles that sum up to exactly 180 degrees.</s:String>
+    <s:String x:Key="MathFact_9" xmlns:s="clr-namespace:System;assembly=mscorlib">Mathematical chaos theory explains how a butterfly flapping its wings in Brazil can cause a tornado in Texas.</s:String>
+</ResourceDictionary>

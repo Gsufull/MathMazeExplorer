@@ -1,0 +1,210 @@
+<UserControl x:Class="MathMazeExplorer.Views.Admin.LabyrinthEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:MathMazeExplorer.ViewModels.Admin"
+             xmlns:gameVm="clr-namespace:MathMazeExplorer.ViewModels.Game">
+
+    <UserControl.DataContext>
+        <vm:LabyrinthEditorViewModel/>
+    </UserControl.DataContext>
+
+    <Grid Background="{DynamicResource AppBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Grid.ColumnSpan="2"
+                Background="{DynamicResource SidebarBrush}" Padding="24,12">
+            <Grid>
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Editor_Title}"
+                               FontSize="20" FontWeight="Bold"
+                               Foreground="{DynamicResource SidebarTextBrush}"/>
+                    <TextBlock Text="{DynamicResource Editor_Subtitle}"
+                               FontSize="12" Opacity="0.7"
+                               Foreground="{DynamicResource SidebarTextBrush}"/>
+                </StackPanel>
+                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <Button Content="{DynamicResource Editor_BtnNew}"
+                            Style="{DynamicResource PrimaryButton}"
+                            Command="{Binding NewLevelCommand}"
+                            Padding="12,8" Margin="0,0,8,0"/>
+                    <Button Content="{DynamicResource Btn_Save}"
+                            Style="{DynamicResource SuccessButton}"
+                            Command="{Binding SaveLevelCommand}"
+                            Padding="12,8"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Properties Panel -->
+        <Border Grid.Row="1" Grid.Column="0"
+                Background="{DynamicResource SurfaceBrush}"
+                Padding="16" Margin="0,0,2,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Editor_Properties}"
+                               FontWeight="Bold" FontSize="15"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               Margin="0,0,0,12"/>
+
+                    <TextBlock Text="{DynamicResource Lbl_LevelName}"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               Margin="0,0,0,4"/>
+                    <TextBox Style="{DynamicResource ModernTextBox}"
+                             Text="{Binding LevelName, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="0,0,0,12"/>
+
+                    <TextBlock Text="{DynamicResource Lbl_AgeGroup}"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               Margin="0,0,0,4"/>
+                    <ComboBox ItemsSource="{Binding AgeGroupValues}"
+                              SelectedItem="{Binding AgeGroup}"
+                              Margin="0,0,0,12"/>
+
+                    <TextBlock Text="{DynamicResource Col_Reward}"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               Margin="0,0,0,4"/>
+                    <TextBox Style="{DynamicResource ModernTextBox}"
+                             Text="{Binding RewardPoints, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="0,0,0,12"/>
+
+                    <Separator Margin="0,4,0,12"/>
+
+                    <TextBlock Text="{DynamicResource Lbl_Width}"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               Margin="0,0,0,4"/>
+                    <TextBox Style="{DynamicResource ModernTextBox}"
+                             Text="{Binding GridWidth, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="0,0,0,12"/>
+
+                    <TextBlock Text="{DynamicResource Lbl_Height}"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               Margin="0,0,0,4"/>
+                    <TextBox Style="{DynamicResource ModernTextBox}"
+                             Text="{Binding GridHeight, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="0,0,0,12"/>
+
+                    <Separator Margin="0,4,0,12"/>
+
+                    <Button Content="{DynamicResource Editor_BtnFillBorder}"
+                            Style="{DynamicResource PrimaryButton}"
+                            Command="{Binding FillBorderCommand}"
+                            Padding="12,8" Margin="0,0,0,8"/>
+                    <Button Content="{DynamicResource Editor_BtnClear}"
+                            Style="{DynamicResource DangerButton}"
+                            Command="{Binding ClearGridCommand}"
+                            Padding="12,8" Margin="0,0,0,16"/>
+
+                    <Separator Margin="0,0,0,12"/>
+
+                    <TextBlock Text="{DynamicResource Editor_Legend}"
+                               FontWeight="Bold" FontSize="13"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               Margin="0,0,0,8"/>
+
+                    <StackPanel Margin="0,0,0,4" Orientation="Horizontal">
+                        <Border Width="18" Height="18" CornerRadius="3" Margin="0,0,8,0"
+                                Background="#3C3C46"/>
+                        <TextBlock Text="{DynamicResource Editor_LegendWall}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,4" Orientation="Horizontal">
+                        <Border Width="18" Height="18" CornerRadius="3" Margin="0,0,8,0"
+                                Background="#1EB464"/>
+                        <TextBlock Text="{DynamicResource Editor_LegendStart}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,4" Orientation="Horizontal">
+                        <Border Width="18" Height="18" CornerRadius="3" Margin="0,0,8,0"
+                                Background="#FFC81E"/>
+                        <TextBlock Text="{DynamicResource Editor_LegendGoal}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,4" Orientation="Horizontal">
+                        <Border Width="18" Height="18" CornerRadius="3" Margin="0,0,8,0"
+                                Background="#DC5032"/>
+                        <TextBlock Text="{DynamicResource Editor_LegendPuzzle}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,4" Orientation="Horizontal">
+                        <Border Width="18" Height="18" CornerRadius="3" Margin="0,0,8,0"
+                                Background="#50C850"/>
+                        <TextBlock Text="{DynamicResource Editor_LegendKey}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,4" Orientation="Horizontal">
+                        <Border Width="18" Height="18" CornerRadius="3" Margin="0,0,8,0"
+                                Background="#B43C3C"/>
+                        <TextBlock Text="{DynamicResource Editor_LegendDoor}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,4" Orientation="Horizontal">
+                        <Border Width="18" Height="18" CornerRadius="3" Margin="0,0,8,0"
+                                Background="#EBEBF0"/>
+                        <TextBlock Text="{DynamicResource Editor_LegendEmpty}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Editor Grid -->
+        <Border Grid.Row="1" Grid.Column="1"
+                Style="{DynamicResource CardBorder}" Margin="2,0,0,0" Padding="8">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding GridCells}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="{Binding GridWidth}"
+                                         Rows="{Binding GridHeight}"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type gameVm:EditorCellViewModel}">
+                            <Border Background="{Binding Background}"
+                                    Margin="1" CornerRadius="2"
+                                    MinWidth="28" MinHeight="28"
+                                    ToolTip="{Binding ToolTip}"
+                                    Cursor="Hand">
+                                <Border.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick"
+                                                  Command="{Binding DataContext.CellClickCommand,
+                                                            RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                  CommandParameter="{Binding}"/>
+                                </Border.InputBindings>
+                                <TextBlock Text="{Binding Symbol}"
+                                           FontSize="13"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="2" Grid.ColumnSpan="2"
+                Background="{DynamicResource SurfaceAltBrush}" Padding="16,6">
+            <TextBlock Text="{Binding StatusMessage}"
+                       Style="{DynamicResource SubheadingText}"/>
+        </Border>
+    </Grid>
+</UserControl>

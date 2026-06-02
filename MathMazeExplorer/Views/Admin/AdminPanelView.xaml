@@ -1,0 +1,328 @@
+<UserControl x:Class="MathMazeExplorer.Views.Admin.AdminPanelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:MathMazeExplorer.ViewModels.Admin"
+             xmlns:adminViews="clr-namespace:MathMazeExplorer.Views.Admin">
+
+    <UserControl.DataContext>
+        <vm:AdminPanelViewModel/>
+    </UserControl.DataContext>
+
+    <Grid Background="{DynamicResource AppBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{DynamicResource SidebarBrush}" Padding="24,12">
+            <Grid>
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Nav_AdminPanel}" FontSize="20" FontWeight="Bold"
+                               Foreground="{DynamicResource SidebarTextBrush}"/>
+                    <TextBlock Text="{DynamicResource Admin_Subtitle}" FontSize="12"
+                               Foreground="{DynamicResource SidebarTextBrush}" Opacity="0.7"/>
+                </StackPanel>
+                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource Lbl_PageSize}" VerticalAlignment="Center" Margin="0,0,8,0"
+                               Foreground="{DynamicResource SidebarTextBrush}"/>
+                    <ComboBox ItemsSource="{Binding PageSizeOptions}" SelectedItem="{Binding PageSize}"
+                              Width="80" Margin="0,0,8,0"/>
+                    <Button Content="{DynamicResource Btn_Refresh}" Style="{DynamicResource PrimaryButton}"
+                            Command="{Binding RefreshCommand}" Padding="12,8" Margin="0,0,8,0"/>
+                    <Button Content="← Меню"  Style="{DynamicResource SecondaryButton}"
+                            Command="{Binding LogoutCommand}"  Padding="12,8"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- TabControl -->
+        <TabControl Grid.Row="1" x:Name="AdminTabControl" Margin="16" Background="{DynamicResource TransparentBrush}" BorderThickness="0">
+
+            <!-- ══ USERS TAB ══ -->
+            <TabItem>
+                <TabItem.Header>
+                    <TextBlock Text="{DynamicResource Tab_Users}" FontSize="14" Padding="8,4"/>
+                </TabItem.Header>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Filters -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBox Style="{DynamicResource ModernTextBox}" Width="250"
+                                 Tag="{DynamicResource Lbl_Search}"
+                                 Text="{Binding UserSearch, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,0,12,0"/>
+                        <TextBlock Text="{DynamicResource Lbl_AgeGroup}" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource TextSecondaryBrush}" FontWeight="SemiBold" FontSize="13"/>
+                        <ComboBox Width="160" Margin="0,0,12,0"
+                                  ItemsSource="{Binding AgeGroupFilters}"
+                                  SelectedItem="{Binding UserGroupFilter}"/>
+                        <Button Content="{DynamicResource Btn_Delete}" Style="{DynamicResource DangerButton}"
+                                Command="{Binding DeleteUserCommand}" Padding="12,8"/>
+                    </StackPanel>
+
+                    <!-- DataGrid -->
+                    <DataGrid Grid.Row="1" Style="{DynamicResource ModernDataGrid}"
+                              ItemsSource="{Binding Users}"
+                              SelectedItem="{Binding SelectedUser}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{DynamicResource Col_Login}"      Binding="{Binding Login}"      Width="*"/>
+                            <DataGridTextColumn Header="{DynamicResource Col_Role}"       Binding="{Binding Role}"       Width="100"/>
+                            <DataGridTextColumn Header="{DynamicResource Col_AgeGroup}"   Binding="{Binding AgeGroup}"   Width="120"/>
+                            <DataGridTextColumn Header="{DynamicResource Col_TotalScore}" Binding="{Binding TotalScore}" Width="120"/>
+                            <DataGridTextColumn Header="{DynamicResource Col_CreatedAt}"  Binding="{Binding CreatedAt, StringFormat=dd.MM.yyyy}" Width="130"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Pagination -->
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                        <Button Content="{DynamicResource Pager_Prev}" Style="{DynamicResource PrimaryButton}" Padding="12,6" Margin="0,0,12,0"
+                                Command="{Binding UserPrevPageCommand}"/>
+                        <TextBlock Text="{Binding UserPageInfo}" VerticalAlignment="Center" FontSize="14"
+                                   FontWeight="Bold" Margin="0,0,12,0"/>
+                        <Button Content="{DynamicResource Pager_Next}" Style="{DynamicResource PrimaryButton}" Padding="12,6"
+                                Command="{Binding UserNextPageCommand}"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- ══ LEVELS TAB ══ -->
+            <TabItem>
+                <TabItem.Header>
+                    <TextBlock Text="{DynamicResource Tab_Levels}" FontSize="14" Padding="8,4"/>
+                </TabItem.Header>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBox Style="{DynamicResource ModernTextBox}" Width="250"
+                                 Tag="{DynamicResource Lbl_Search}"
+                                 Text="{Binding LevelSearch, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,0,12,0"/>
+                        <TextBlock Text="{DynamicResource Lbl_AgeGroup}" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource TextSecondaryBrush}" FontWeight="SemiBold" FontSize="13"/>
+                        <ComboBox Width="160" Margin="0,0,12,0"
+                                  ItemsSource="{Binding AgeGroupFilters}"
+                                  SelectedItem="{Binding LevelGroupFilter}"/>
+                        <Button Content="✏ Редактор" Style="{DynamicResource PrimaryButton}"
+                                Command="{Binding EditLevelInEditorCommand}" Padding="12,8" Margin="0,0,8,0"
+                                ToolTip="Відкрити обраний рівень у візуальному редакторі"/>
+                        <Button Content="{DynamicResource Btn_Export}"   Style="{DynamicResource PrimaryButton}"
+                                Command="{Binding ExportLevelsCommand}"   Padding="12,8" Margin="0,0,8,0"/>
+                        <Button Content="{DynamicResource Btn_Import}"   Style="{DynamicResource PrimaryButton}"
+                                Command="{Binding ImportLevelsCommand}"   Padding="12,8" Margin="0,0,8,0"/>
+                        <Button Content="{DynamicResource Btn_Delete}"   Style="{DynamicResource DangerButton}"
+                                Command="{Binding DeleteLevelCommand}"    Padding="12,8"/>
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1" Style="{DynamicResource ModernDataGrid}"
+                              ItemsSource="{Binding Levels}"
+                              SelectedItem="{Binding SelectedLevel}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{DynamicResource Col_LevelName}" Binding="{Binding Name}"      Width="*"/>
+                            <DataGridTextColumn Header="{DynamicResource Col_AgeGroup}"  Binding="{Binding AgeGroup}"  Width="120"/>
+                            <DataGridTextColumn Header="{DynamicResource Col_GridSize}"  Width="120">
+                                <DataGridTextColumn.Binding>
+                                    <MultiBinding StringFormat="{}{0}×{1}">
+                                        <Binding Path="GridWidth"/>
+                                        <Binding Path="GridHeight"/>
+                                    </MultiBinding>
+                                </DataGridTextColumn.Binding>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="{DynamicResource Col_Reward}"    Binding="{Binding RewardPoints}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                        <Button Content="{DynamicResource Pager_Prev}" Style="{DynamicResource PrimaryButton}" Padding="12,6" Margin="0,0,12,0"
+                                Command="{Binding LevelPrevPageCommand}"/>
+                        <TextBlock Text="{Binding LevelPageInfo}" VerticalAlignment="Center" FontSize="14"
+                                   FontWeight="Bold" Margin="0,0,12,0"/>
+                        <Button Content="{DynamicResource Pager_Next}" Style="{DynamicResource PrimaryButton}" Padding="12,6"
+                                Command="{Binding LevelNextPageCommand}"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- ══ PUZZLES TAB ══ -->
+            <TabItem>
+                <TabItem.Header>
+                    <TextBlock Text="{DynamicResource Tab_Puzzles}" FontSize="14" Padding="8,4"/>
+                </TabItem.Header>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Top Bar & Add Puzzle Form Container -->
+                    <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                        <!-- Top Bar: Search and Delete -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBox Style="{DynamicResource ModernTextBox}" Width="300"
+                                     Tag="{DynamicResource Lbl_Search}"
+                                     Text="{Binding PuzzleSearch, UpdateSourceTrigger=PropertyChanged}"
+                                     Margin="0,0,12,0"/>
+                            <TextBlock Text="{DynamicResource Col_Difficulty}" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource TextSecondaryBrush}" FontWeight="SemiBold" FontSize="13"/>
+                            <ComboBox Width="160" Margin="0,0,12,0"
+                                      ItemsSource="{Binding DifficultyFilters}"
+                                      SelectedItem="{Binding DiffFilter}"/>
+                            <Button Content="{DynamicResource Btn_Delete}" Style="{DynamicResource DangerButton}"
+                                    Command="{Binding DeletePuzzleCommand}" Padding="12,8"/>
+                        </StackPanel>
+                        
+                        <!-- Add Puzzle Form -->
+                        <Border Padding="12" Background="{DynamicResource SurfaceAltBrush}" CornerRadius="8">
+                            <StackPanel>
+                                <TextBlock Text="➕ Додати нове питання" FontWeight="Bold" Margin="0,0,0,8"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBox Style="{DynamicResource ModernTextBox}" Width="250" Margin="0,0,8,0"
+                                             Text="{Binding NewPuzzleQuestion, UpdateSourceTrigger=PropertyChanged}" ToolTip="Питання (напр. 5 + 5)"/>
+                                    <TextBox Style="{DynamicResource ModernTextBox}" Width="100" Margin="0,0,8,0"
+                                             Text="{Binding NewPuzzleAnswer, UpdateSourceTrigger=PropertyChanged}" ToolTip="Відповідь (напр. 10)"/>
+                                    <ComboBox Width="120" Margin="0,0,8,0"
+                                              ItemsSource="{Binding DifficultyFilters}"
+                                              SelectedItem="{Binding NewPuzzleDifficulty}" ToolTip="Складність"/>
+                                    <TextBox Style="{DynamicResource ModernTextBox}" Width="60" Margin="0,0,8,0"
+                                             Text="{Binding NewPuzzlePoints, UpdateSourceTrigger=PropertyChanged}" ToolTip="Очки"/>
+                                    <Button Content="Додати" Style="{DynamicResource SuccessButton}"
+                                            Command="{Binding AddPuzzleCommand}" Padding="12,6"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1" Style="{DynamicResource ModernDataGrid}"
+                              ItemsSource="{Binding Puzzles}"
+                              SelectedItem="{Binding SelectedPuzzle}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{DynamicResource Col_Question}"   Binding="{Binding QuestionText}" Width="*"/>
+                            <DataGridTextColumn Header="{DynamicResource Col_Answer}"     Binding="{Binding CorrectAnswer}" Width="120"/>
+                            <DataGridTextColumn Header="{DynamicResource Col_Difficulty}" Binding="{Binding Difficulty}"   Width="120"/>
+                            <DataGridTextColumn Header="{DynamicResource Col_Points}"     Binding="{Binding Points}"       Width="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                        <Button Content="{DynamicResource Pager_Prev}" Style="{DynamicResource PrimaryButton}" Padding="12,6" Margin="0,0,12,0"
+                                Command="{Binding PuzzlePrevPageCommand}"/>
+                        <TextBlock Text="{Binding PuzzlePageInfo}" VerticalAlignment="Center" FontSize="14"
+                                   FontWeight="Bold" Margin="0,0,12,0"/>
+                        <Button Content="{DynamicResource Pager_Next}" Style="{DynamicResource PrimaryButton}" Padding="12,6"
+                                Command="{Binding PuzzleNextPageCommand}"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+            <!-- ══ GENERATOR TAB ══ -->
+            <TabItem>
+                <TabItem.Header>
+                    <TextBlock Text="{DynamicResource Tab_Generator}" FontSize="14" Padding="8,4"/>
+                </TabItem.Header>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="8">
+                    <StackPanel MaxWidth="540" HorizontalAlignment="Left" Margin="8,12,8,8">
+                        <TextBlock Text="{DynamicResource Admin_GenTitle}"
+                                   FontSize="17" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   Margin="0,0,0,4"/>
+                        <TextBlock Text="{DynamicResource Admin_GenSubtitle}"
+                                   Style="{DynamicResource SubheadingText}"
+                                   Margin="0,0,0,20" TextWrapping="Wrap"/>
+
+                        <!-- Name -->
+                        <TextBlock Text="{DynamicResource Lbl_LevelName}"
+                                   Style="{DynamicResource LabelText}" Margin="0,0,0,4"/>
+                        <TextBox Style="{DynamicResource ModernTextBox}"
+                                 Text="{Binding NewLevelName, UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,0,0,12"/>
+
+                        <!-- Age Group -->
+                        <TextBlock Text="{DynamicResource Lbl_AgeGroup}"
+                                   Style="{DynamicResource LabelText}" Margin="0,0,0,4"/>
+                        <ComboBox ItemsSource="{Binding AgeGroupValues}"
+                                  SelectedItem="{Binding NewLevelGroup}"
+                                  Margin="0,0,0,12"/>
+
+                        <!-- Width / Height row -->
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{DynamicResource Lbl_Width}"
+                                           Style="{DynamicResource LabelText}" Margin="0,0,0,4"/>
+                                <TextBox Style="{DynamicResource ModernTextBox}"
+                                         Text="{Binding NewLevelWidth, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="{DynamicResource Lbl_Height}"
+                                           Style="{DynamicResource LabelText}" Margin="0,0,0,4"/>
+                                <TextBox Style="{DynamicResource ModernTextBox}"
+                                         Text="{Binding NewLevelHeight, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Puzzles / Keys / Doors row -->
+                        <Grid Margin="0,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{DynamicResource Lbl_PuzzleCount}"
+                                           Style="{DynamicResource LabelText}" Margin="0,0,0,4"/>
+                                <TextBox Style="{DynamicResource ModernTextBox}"
+                                         Text="{Binding NewLevelPuzzles, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="{DynamicResource Lbl_KeyCount}"
+                                           Style="{DynamicResource LabelText}" Margin="0,0,0,4"/>
+                                <TextBox Style="{DynamicResource ModernTextBox}"
+                                         Text="{Binding NewLevelKeys, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Text="{DynamicResource Lbl_DoorCount}"
+                                           Style="{DynamicResource LabelText}" Margin="0,0,0,4"/>
+                                <TextBox Style="{DynamicResource ModernTextBox}"
+                                         Text="{Binding NewLevelDoors, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Button Content="{DynamicResource Btn_Generate}"
+                                Style="{DynamicResource SuccessButton}"
+                                Command="{Binding GenerateAndAddLevelCommand}"
+                                IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}"
+                                Padding="20,12" FontSize="14"
+                                HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ══ LABYRINTH EDITOR TAB ══ -->
+            <TabItem>
+                <TabItem.Header>
+                    <TextBlock Text="{DynamicResource Tab_Editor}" FontSize="14" Padding="8,4"/>
+                </TabItem.Header>
+                <adminViews:LabyrinthEditorView x:Name="EditorView"/>
+            </TabItem>
+        </TabControl>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="2" Background="{DynamicResource SurfaceAltBrush}" Padding="16,6">
+            <TextBlock Text="{Binding StatusMessage}" Style="{DynamicResource SubheadingText}"/>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,132 @@
+<UserControl x:Class="MathMazeExplorer.Views.Auth.LoginView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Background="{DynamicResource AppBackground}">
+        <Border Width="410"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Style="{DynamicResource CardBorder}"
+                Padding="38,34">
+            <StackPanel>
+                <StackPanel HorizontalAlignment="Center" Margin="0,0,0,26">
+                    <Border Width="68" Height="68"
+                            CornerRadius="8"
+                            HorizontalAlignment="Center"
+                            Background="{DynamicResource SurfaceAltBrush}"
+                            Margin="0,0,0,12">
+                        <TextBlock Text="{DynamicResource Main_AppIcon}"
+                                   FontSize="32"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="{DynamicResource Main_AppName}"
+                               FontSize="25"
+                               FontWeight="Black"
+                               HorizontalAlignment="Center"
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock Text="{DynamicResource Main_AppSubtitle}"
+                               FontSize="13"
+                               HorizontalAlignment="Center"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               Margin="0,3,0,0"/>
+                </StackPanel>
+
+                <TextBlock Text="{DynamicResource Lbl_Login}"
+                           FontSize="12"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource PrimaryBrush}"
+                           Margin="0,0,0,4"/>
+                <Border Background="{DynamicResource InputBackground}"
+                        CornerRadius="8"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1.5"
+                        Margin="0,0,0,12">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{DynamicResource Icon_User}"
+                                   FontSize="16"
+                                   VerticalAlignment="Center"
+                                   Margin="12,0,8,0"/>
+                        <TextBox x:Name="TxtLogin"
+                                 Background="{DynamicResource TransparentBrush}"
+                                 BorderThickness="0"
+                                 FontSize="14"
+                                 Padding="0,10"
+                                 VerticalContentAlignment="Center"
+                                 Width="290"
+                                 Foreground="{DynamicResource TextPrimaryBrush}"
+                                 CaretBrush="{DynamicResource PrimaryBrush}"
+                                 Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}"
+                                 TabIndex="0"/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="{DynamicResource Lbl_Password}"
+                           FontSize="12"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource PrimaryBrush}"
+                           Margin="0,0,0,4"/>
+                <Border Background="{DynamicResource InputBackground}"
+                        CornerRadius="8"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1.5"
+                        Margin="0,0,0,8">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{DynamicResource Icon_Key}"
+                                   FontSize="16"
+                                   VerticalAlignment="Center"
+                                   Margin="12,0,8,0"/>
+                        <PasswordBox x:Name="PwdBox"
+                                     Background="{DynamicResource TransparentBrush}"
+                                     BorderThickness="0"
+                                     FontSize="14"
+                                     Padding="0,10"
+                                     VerticalContentAlignment="Center"
+                                     Width="290"
+                                     Foreground="{DynamicResource TextPrimaryBrush}"
+                                     CaretBrush="{DynamicResource PrimaryBrush}"
+                                     TabIndex="1"
+                                     PasswordChanged="PwdBox_PasswordChanged"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="{DynamicResource SurfaceAltBrush}"
+                        CornerRadius="8"
+                        Padding="10,6"
+                        Margin="0,0,0,12"
+                        Visibility="{Binding ErrorMessage, Converter={StaticResource NullToVis}}">
+                    <TextBlock Text="{Binding ErrorMessage}"
+                               Foreground="{DynamicResource AccentBrush}"
+                               FontSize="12"
+                               TextWrapping="Wrap"
+                               FontWeight="SemiBold"/>
+                </Border>
+
+                <Button TabIndex="2"
+                        IsDefault="True"
+                        Command="{Binding LoginCommand}"
+                        Style="{DynamicResource PrimaryButton}"
+                        Margin="0,0,0,12">
+                    <TextBlock Text="{DynamicResource Btn_Login}"/>
+                </Button>
+
+                <Grid Margin="0,0,0,12">
+                    <Separator Background="{DynamicResource BorderBrush}"/>
+                    <TextBlock Text="{DynamicResource Auth_Or}"
+                               Background="{DynamicResource SurfaceBrush}"
+                               Padding="8,0"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               FontSize="12"/>
+                </Grid>
+
+                <Button Command="{Binding GoRegisterCommand}"
+                        Style="{DynamicResource SecondaryButton}"
+                        TabIndex="3">
+                    <TextBlock Text="{DynamicResource Auth_CreateAccount}"/>
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

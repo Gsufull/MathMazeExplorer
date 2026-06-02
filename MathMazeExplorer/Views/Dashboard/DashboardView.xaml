@@ -1,0 +1,674 @@
+<UserControl x:Class="MathMazeExplorer.Views.Dashboard.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="clr-namespace:MathMazeExplorer.Models">
+
+    <Grid Background="{DynamicResource AppBackground}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ══════════════════════════════════════════════════════
+             LEFT SIDEBAR
+        ══════════════════════════════════════════════════════ -->
+        <Border Grid.Column="0"
+                Background="{DynamicResource SidebarBrush}"
+                BorderBrush="{DynamicResource SidebarBorderBrush}"
+                BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Brand + Avatar -->
+                <StackPanel Grid.Row="0" Margin="18,24,18,16">
+
+                    <!-- App brand row -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                        <Border Width="38" Height="38"
+                                CornerRadius="10"
+                                Background="{DynamicResource SidebarAvatarBrush}"
+                                Margin="0,0,12,0">
+                            <TextBlock Text="{DynamicResource Main_AppIcon}"
+                                       FontSize="20"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource Main_AppName}"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource SidebarTextBrush}"/>
+                            <TextBlock Text="{DynamicResource Main_AppSubtitle}"
+                                       FontSize="10"
+                                       Foreground="{DynamicResource SidebarMutedTextBrush}"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Profile card -->
+                    <Border Background="{DynamicResource SidebarProfileBrush}"
+                            CornerRadius="12"
+                            Padding="14,12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Avatar circle -->
+                            <Border Grid.Column="0"
+                                    Width="36" Height="36"
+                                    CornerRadius="18"
+                                    Background="{DynamicResource PrimaryBrush}"
+                                    Margin="0,0,12,0">
+                                <TextBlock Text="{DynamicResource Icon_User}"
+                                           FontSize="17"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding CurrentUser.Login}"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource SidebarTextBrush}"
+                                           TextTrimming="CharacterEllipsis"/>
+                                <TextBlock FontSize="11"
+                                           Margin="0,2,0,0"
+                                           Foreground="{DynamicResource SidebarMutedTextBrush}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="{DynamicResource Role_Player}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsAdmin}" Value="True">
+                                                    <Setter Property="Text" Value="{DynamicResource Role_Admin}"/>
+                                                    <Setter Property="Foreground" Value="#C4B5FD"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+
+                <!-- Nav section label + buttons -->
+                <StackPanel Grid.Row="1" Margin="12,0,12,0">
+                    <TextBlock Text="МЕНЮ"
+                               FontSize="10"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource SidebarMutedTextBrush}"
+                               Margin="6,0,0,8"/>
+
+                    <!-- Головна (дашборд зі статистикою) -->
+                    <Button Style="{DynamicResource SidebarNavButton}"
+                            Command="{Binding RefreshCommand}"
+                            x:Name="SidebarHomeBtn">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🏠"
+                                       FontSize="15"
+                                       Width="22"
+                                       Foreground="{DynamicResource SidebarTextBrush}"/>
+                            <TextBlock Text="Головна"
+                                       Margin="10,0,0,0"
+                                       Foreground="{DynamicResource SidebarTextBrush}"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Play -->
+                    <Button Style="{DynamicResource SidebarNavButton}"
+                            Command="{Binding PlayCommand}"
+                            x:Name="SidebarPlayBtn">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{DynamicResource Icon_Play}"
+                                       FontSize="15"
+                                       Width="22"
+                                       Foreground="{DynamicResource SidebarTextBrush}"/>
+                            <TextBlock Text="{DynamicResource Nav_Play}"
+                                       Margin="10,0,0,0"
+                                       Foreground="{DynamicResource SidebarTextBrush}"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Leaderboard -->
+                    <Button Style="{DynamicResource SidebarNavButton}"
+                            Command="{Binding LeaderboardCommand}"
+                            x:Name="SidebarLeaderBtn">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{DynamicResource Icon_Leaderboard}"
+                                       FontSize="15"
+                                       Width="22"
+                                       Foreground="{DynamicResource SidebarTextBrush}"/>
+                            <TextBlock Text="{DynamicResource Nav_Leaderboard}"
+                                       Margin="10,0,0,0"
+                                       Foreground="{DynamicResource SidebarTextBrush}"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- About App -->
+                    <Button Style="{DynamicResource SidebarNavButton}"
+                            Command="{Binding AboutAppCommand}"
+                            x:Name="SidebarAboutBtn">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="ℹ️"
+                                       FontSize="15"
+                                       Width="22"
+                                       Foreground="{DynamicResource SidebarTextBrush}"/>
+                            <TextBlock Text="Про застосунок"
+                                       Margin="10,0,0,0"
+                                       Foreground="{DynamicResource SidebarTextBrush}"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Admin Panel (admin only) -->
+                    <Button Style="{DynamicResource SidebarNavButton}"
+                            Command="{Binding AdminPanelCommand}"
+                            Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVis}}"
+                            x:Name="SidebarAdminBtn">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{DynamicResource Icon_Admin}"
+                                       FontSize="15"
+                                       Width="22"
+                                       Foreground="#C4B5FD"/>
+                            <TextBlock Text="{DynamicResource Nav_AdminPanel}"
+                                       Margin="10,0,0,0"
+                                       Foreground="#C4B5FD"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Divider -->
+                    <Border Height="1"
+                            Background="{DynamicResource SidebarBorderBrush}"
+                            Margin="6,12,6,12"/>
+
+                    <!-- Logout -->
+                    <Button Style="{DynamicResource SidebarDangerButton}"
+                            Command="{Binding LogoutCommand}"
+                            x:Name="SidebarLogoutBtn">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{DynamicResource Icon_Logout}"
+                                       FontSize="15"
+                                       Width="22"/>
+                            <TextBlock Text="{DynamicResource Btn_Logout}"
+                                       Margin="10,0,0,0"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- Bottom score badge -->
+                <Border Grid.Row="2"
+                        Background="{DynamicResource SidebarProfileBrush}"
+                        BorderBrush="{DynamicResource SidebarBorderBrush}"
+                        BorderThickness="0,1,0,0"
+                        Padding="18,14">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{DynamicResource Icon_Trophy}"
+                                   FontSize="18"
+                                   Margin="0,0,10,0"
+                                   VerticalAlignment="Center"/>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource Dashboard_TotalScore}"
+                                       FontSize="10"
+                                       Foreground="{DynamicResource SidebarMutedTextBrush}"/>
+                            <TextBlock Text="{Binding TotalScore}"
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource SidebarTextBrush}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- ══════════════════════════════════════════════════════
+             MAIN CONTENT AREA
+        ══════════════════════════════════════════════════════ -->
+        <ScrollViewer Grid.Column="1"
+                      VerticalScrollBarVisibility="Auto"
+                      Padding="0">
+            <StackPanel Margin="28,24,28,28">
+
+                <!-- Page header -->
+                <Grid Margin="0,0,0,24">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                            <TextBlock Text="{DynamicResource Dashboard_WelcomePrefix}"
+                                       FontSize="26"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{Binding CurrentUser.Login}"
+                                       FontSize="26"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource PrimaryBrush}"/>
+                            <TextBlock Text=" 👋"
+                                       FontSize="26"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding RankName}"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   Margin="0,0,0,12"/>
+                        <TextBlock Text="{DynamicResource Dashboard_Subtitle}"
+                                   Style="{DynamicResource SubheadingText}"/>
+                    </StackPanel>
+
+                    <!-- Play Now CTA -->
+                    <Button HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Style="{DynamicResource PrimaryButton}"
+                            Command="{Binding PlayCommand}"
+                            x:Name="HeroPlayBtn">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{DynamicResource Icon_Play}"
+                                       Margin="0,0,8,0"
+                                       Foreground="{DynamicResource TextOnPrimaryBrush}"/>
+                            <TextBlock Text="{DynamicResource Dashboard_PlayNow}"
+                                       Foreground="{DynamicResource TextOnPrimaryBrush}"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+
+                <!-- ── Dashboard / Profile Section ── -->
+                <StackPanel>
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ActiveSection}" Value="dashboard">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding ActiveSection}" Value="profile">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+
+                    <!-- ── Stat Cards Row ── -->
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Total Score -->
+                    <Border Grid.Column="0" Style="{DynamicResource CardBorder}" Margin="0,0,12,0" Padding="20,18">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <Border Width="30" Height="30" CornerRadius="8"
+                                        Background="{DynamicResource PrimaryMutedBrush}"
+                                        Margin="0,0,10,0">
+                                    <TextBlock Text="{DynamicResource Icon_Score}"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               FontSize="14"
+                                               Foreground="{DynamicResource PrimaryBrush}"/>
+                                </Border>
+                                <TextBlock Text="{DynamicResource Dashboard_TotalScore}"
+                                           Style="{DynamicResource SubheadingText}"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock Text="{Binding TotalScore}"
+                                       FontSize="30"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource PrimaryBrush}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Available Levels -->
+                    <Border Grid.Column="1" Style="{DynamicResource CardBorder}" Margin="0,0,12,0" Padding="20,18">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <Border Width="30" Height="30" CornerRadius="8"
+                                        Background="{DynamicResource SurfaceAltBrush}"
+                                        Margin="0,0,10,0">
+                                    <TextBlock Text="{DynamicResource Icon_Level}"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               FontSize="14"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                </Border>
+                                <TextBlock Text="{DynamicResource Dashboard_AvailableLevels}"
+                                           Style="{DynamicResource SubheadingText}"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock Text="{Binding AvailableLevels}"
+                                       FontSize="30"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Completed Levels -->
+                    <Border Grid.Column="2" Style="{DynamicResource CardBorder}" Margin="0,0,12,0" Padding="20,18">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <Border Width="30" Height="30" CornerRadius="8"
+                                        Background="{DynamicResource SurfaceAltBrush}"
+                                        Margin="0,0,10,0">
+                                    <TextBlock Text="{DynamicResource Icon_Completed}"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               FontSize="14"
+                                               Foreground="{DynamicResource SuccessBrush}"/>
+                                </Border>
+                                <TextBlock Text="{DynamicResource Dashboard_CompletedLevels}"
+                                           Style="{DynamicResource SubheadingText}"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock Text="{Binding CompletedLevels}"
+                                       FontSize="30"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource SuccessBrush}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Best Score -->
+                    <Border Grid.Column="3" Style="{DynamicResource CardBorder}" Padding="20,18">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <Border Width="30" Height="30" CornerRadius="8"
+                                        Background="{DynamicResource SurfaceAltBrush}"
+                                        Margin="0,0,10,0">
+                                    <TextBlock Text="{DynamicResource Icon_Best}"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               FontSize="14"
+                                               Foreground="{DynamicResource WarningBrush}"/>
+                                </Border>
+                                <TextBlock Text="{DynamicResource Dashboard_BestScore}"
+                                           Style="{DynamicResource SubheadingText}"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock Text="{Binding BestScore}"
+                                       FontSize="30"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource WarningBrush}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- ── Progress + Profile ── -->
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.3*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Progress Card -->
+                    <Border Grid.Column="0"
+                            Style="{DynamicResource CardBorder}"
+                            Padding="24,20"
+                            Margin="0,0,16,0">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Dashboard_StatsTitle}"
+                                       FontSize="17"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       Margin="0,0,0,4"/>
+                            <TextBlock Text="{DynamicResource Dashboard_StatsSubtitle}"
+                                       Style="{DynamicResource SubheadingText}"
+                                       Margin="0,0,0,18"/>
+
+                            <!-- Progress bar row -->
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{DynamicResource Dashboard_Progress}"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}"
+                                           VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                    <TextBlock Text="{Binding ProgressPercent}"
+                                               FontWeight="Bold"
+                                               FontSize="15"
+                                               Foreground="{DynamicResource PrimaryBrush}"/>
+                                    <TextBlock Text="{DynamicResource Dashboard_PercentSuffix}"
+                                               FontWeight="Bold"
+                                               FontSize="15"
+                                               Foreground="{DynamicResource PrimaryBrush}"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <ProgressBar Height="8"
+                                         Maximum="100"
+                                         Value="{Binding ProgressPercent, Mode=OneWay}"
+                                         Background="{DynamicResource SurfaceAltBrush}"
+                                         Foreground="{DynamicResource PrimaryBrush}"
+                                         Margin="0,0,0,18"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Background="{DynamicResource SurfaceAltBrush}"
+                                        CornerRadius="10" Padding="14,12" Margin="0,0,8,0">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource Dashboard_LastScore}"
+                                                   Style="{DynamicResource SubheadingText}"
+                                                   Margin="0,0,0,4"/>
+                                        <TextBlock Text="{Binding LastScore}"
+                                                   FontSize="22"
+                                                   FontWeight="Bold"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="1" Background="{DynamicResource SurfaceAltBrush}"
+                                        CornerRadius="10" Padding="14,12" Margin="0,0,8,0">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource Dashboard_PlayedSessions}"
+                                                   Style="{DynamicResource SubheadingText}"
+                                                   Margin="0,0,0,4"/>
+                                        <TextBlock Text="{Binding PlayedSessions}"
+                                                   FontSize="22"
+                                                   FontWeight="Bold"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="2" Background="{DynamicResource SurfaceAltBrush}"
+                                        CornerRadius="10" Padding="14,12">
+                                    <StackPanel>
+                                        <TextBlock Text="{DynamicResource Dashboard_CompletedLevels}"
+                                                   Style="{DynamicResource SubheadingText}"
+                                                   Margin="0,0,0,4"/>
+                                        <TextBlock Text="{Binding CompletedLevels}"
+                                                   FontSize="22"
+                                                   FontWeight="Bold"
+                                                   Foreground="{DynamicResource SuccessBrush}"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Profile Card -->
+                    <Border Grid.Column="1"
+                            Style="{DynamicResource CardBorder}"
+                            Padding="24,20">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Dashboard_Profile}"
+                                       FontSize="17"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       Margin="0,0,0,16"/>
+
+                            <TextBlock Text="{DynamicResource Dashboard_Role}"
+                                       Style="{DynamicResource LabelText}"/>
+                            <TextBlock FontSize="14" FontWeight="SemiBold" Margin="0,0,0,14">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                                        <Setter Property="Text" Value="{DynamicResource Role_Player}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsAdmin}" Value="True">
+                                                <Setter Property="Text" Value="{DynamicResource Role_Admin}"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+
+                            <TextBlock Text="{DynamicResource Dashboard_AgeGroup}"
+                                       Style="{DynamicResource LabelText}"/>
+                            <TextBlock FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       Margin="0,0,0,14">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Text" Value="{DynamicResource AgeGroup_Kids}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding CurrentUser.AgeGroup}" Value="{x:Static models:AgeGroup.Teens}">
+                                                <Setter Property="Text" Value="{DynamicResource AgeGroup_Teens}"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding CurrentUser.AgeGroup}" Value="{x:Static models:AgeGroup.Adults}">
+                                                <Setter Property="Text" Value="{DynamicResource AgeGroup_Adults}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+
+                            <TextBlock Text="{DynamicResource Dashboard_PlayedSessions}"
+                                       Style="{DynamicResource LabelText}"/>
+                            <TextBlock Text="{Binding PlayedSessions}"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- ── Daily Math Fact ── -->
+                <Border Style="{DynamicResource CardBorder}" Padding="24,20" Margin="0,0,0,20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="40" Height="40" CornerRadius="8"
+                                Background="{DynamicResource PrimaryMutedBrush}"
+                                VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="💡" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource Dashboard_DailyFactTitle}"
+                                       FontSize="15" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}"
+                                       Margin="0,0,0,4"/>
+                            <TextBlock Text="{Binding DailyMathFact}"
+                                       FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- ── Achievements ── -->
+                <Border Style="{DynamicResource CardBorder}" Padding="24,20">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Dashboard_Achievements}"
+                                   FontSize="17"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   Margin="0,0,0,14"/>
+
+                        <!-- Empty state -->
+                        <TextBlock Text="{DynamicResource Dashboard_NoAchievements}"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,8">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource SubheadingText}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Achievements.Count}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+
+                        <ItemsControl ItemsSource="{Binding Achievements}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{DynamicResource PrimaryMutedBrush}"
+                                            BorderBrush="{DynamicResource BorderBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="8"
+                                            Padding="12,8"
+                                            Margin="0,0,8,8">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}"
+                                                       FontSize="13"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource PrimaryBrush}"/>
+                                            <TextBlock Text="{Binding Description}"
+                                                       FontSize="11"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                                       Margin="0,2,0,0"
+                                                       MaxWidth="200"
+                                                       TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+                </StackPanel> <!-- End Dashboard Section -->
+
+                <!-- ── Leaderboard Section ── -->
+                <StackPanel>
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ActiveSection}" Value="leaderboard">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+
+                    <Border Style="{DynamicResource CardBorder}" Padding="24,20">
+                         <StackPanel>
+                             <TextBlock Text="🏆 Рейтинг гравців (Топ-10)" 
+                                        FontSize="18" FontWeight="Bold" 
+                                        Foreground="{DynamicResource TextPrimaryBrush}"
+                                        Margin="0,0,0,16"/>
+                             <DataGrid ItemsSource="{Binding TopUsers}" 
+                                       AutoGenerateColumns="False" 
+                                       IsReadOnly="True"
+                                       Style="{DynamicResource ModernDataGrid}"
+                                       HeadersVisibility="Column"
+                                       MinHeight="250">
+                                  <DataGrid.Columns>
+                                      <DataGridTextColumn Header="Гравець" Binding="{Binding Login}" Width="*"/>
+                                      <DataGridTextColumn Header="Очки" Binding="{Binding TotalScore}" Width="150"/>
+                                  </DataGrid.Columns>
+                             </DataGrid>
+                         </StackPanel>
+                    </Border>
+                </StackPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

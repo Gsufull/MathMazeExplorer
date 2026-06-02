@@ -1,0 +1,241 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- ═════════════════════ УКРАЇНСЬКА МОВА ═════════════════════ -->
+
+    <!-- ── Загальні кнопки ── -->
+    <s:String x:Key="Btn_Login"          xmlns:s="clr-namespace:System;assembly=mscorlib">Увійти</s:String>
+    <s:String x:Key="Btn_Register"       xmlns:s="clr-namespace:System;assembly=mscorlib">Зареєструватися</s:String>
+    <s:String x:Key="Btn_Logout"         xmlns:s="clr-namespace:System;assembly=mscorlib">Вийти</s:String>
+    <s:String x:Key="Btn_Back"           xmlns:s="clr-namespace:System;assembly=mscorlib">← Назад</s:String>
+    <s:String x:Key="Btn_Save"           xmlns:s="clr-namespace:System;assembly=mscorlib">Зберегти</s:String>
+    <s:String x:Key="Btn_Delete"         xmlns:s="clr-namespace:System;assembly=mscorlib">Видалити</s:String>
+    <s:String x:Key="Btn_Cancel"         xmlns:s="clr-namespace:System;assembly=mscorlib">Скасувати</s:String>
+    <s:String x:Key="Btn_Refresh"        xmlns:s="clr-namespace:System;assembly=mscorlib">Оновити</s:String>
+    <s:String x:Key="Btn_Export"         xmlns:s="clr-namespace:System;assembly=mscorlib">Експорт</s:String>
+    <s:String x:Key="Btn_Import"         xmlns:s="clr-namespace:System;assembly=mscorlib">Імпорт</s:String>
+    <s:String x:Key="Btn_Play"           xmlns:s="clr-namespace:System;assembly=mscorlib">Грати 🎮</s:String>
+    <s:String x:Key="Btn_Submit"         xmlns:s="clr-namespace:System;assembly=mscorlib">Відповісти ✅</s:String>
+    <s:String x:Key="Btn_Skip"           xmlns:s="clr-namespace:System;assembly=mscorlib">Пропустити ⚠️</s:String>
+    <s:String x:Key="Btn_AddLevel"       xmlns:s="clr-namespace:System;assembly=mscorlib">+ Новий рівень</s:String>
+    <s:String x:Key="Btn_Generate"       xmlns:s="clr-namespace:System;assembly=mscorlib">✨ Згенерувати рівень</s:String>
+    <s:String x:Key="Btn_OK"             xmlns:s="clr-namespace:System;assembly=mscorlib">OK</s:String>
+    <s:String x:Key="Btn_Close"          xmlns:s="clr-namespace:System;assembly=mscorlib">Закрити</s:String>
+
+    <!-- ── Мітки ── -->
+    <s:String x:Key="Lbl_Login"          xmlns:s="clr-namespace:System;assembly=mscorlib">Логін</s:String>
+    <s:String x:Key="Lbl_Password"       xmlns:s="clr-namespace:System;assembly=mscorlib">Пароль</s:String>
+    <s:String x:Key="Lbl_ConfirmPwd"     xmlns:s="clr-namespace:System;assembly=mscorlib">Підтвердіть пароль</s:String>
+    <s:String x:Key="Lbl_AgeGroup"       xmlns:s="clr-namespace:System;assembly=mscorlib">Вікова група</s:String>
+    <s:String x:Key="Lbl_Score"          xmlns:s="clr-namespace:System;assembly=mscorlib">Рахунок</s:String>
+    <s:String x:Key="Lbl_Time"           xmlns:s="clr-namespace:System;assembly=mscorlib">Час</s:String>
+    <s:String x:Key="Lbl_Moves"          xmlns:s="clr-namespace:System;assembly=mscorlib">Кроки</s:String>
+    <s:String x:Key="Lbl_Search"         xmlns:s="clr-namespace:System;assembly=mscorlib">🔍 Пошук...</s:String>
+    <s:String x:Key="Lbl_Filter"         xmlns:s="clr-namespace:System;assembly=mscorlib">Фільтр</s:String>
+    <s:String x:Key="Lbl_PageSize"       xmlns:s="clr-namespace:System;assembly=mscorlib">На сторінці:</s:String>
+    <s:String x:Key="Lbl_LevelName"      xmlns:s="clr-namespace:System;assembly=mscorlib">Назва рівня</s:String>
+    <s:String x:Key="Lbl_Width"          xmlns:s="clr-namespace:System;assembly=mscorlib">Ширина</s:String>
+    <s:String x:Key="Lbl_Height"         xmlns:s="clr-namespace:System;assembly=mscorlib">Висота</s:String>
+    <s:String x:Key="Lbl_PuzzleCount"    xmlns:s="clr-namespace:System;assembly=mscorlib">Кількість задач</s:String>
+    <s:String x:Key="Lbl_KeyCount"       xmlns:s="clr-namespace:System;assembly=mscorlib">Ключів</s:String>
+    <s:String x:Key="Lbl_DoorCount"      xmlns:s="clr-namespace:System;assembly=mscorlib">Дверей</s:String>
+    <s:String x:Key="Lbl_Achievements"   xmlns:s="clr-namespace:System;assembly=mscorlib">Досягнення</s:String>
+
+    <!-- ── Вкладки ── -->
+    <s:String x:Key="Tab_Users"          xmlns:s="clr-namespace:System;assembly=mscorlib">👥 Користувачі</s:String>
+    <s:String x:Key="Tab_Levels"         xmlns:s="clr-namespace:System;assembly=mscorlib">🗺 Рівні</s:String>
+    <s:String x:Key="Tab_Puzzles"        xmlns:s="clr-namespace:System;assembly=mscorlib">🧩 Задачі</s:String>
+    <s:String x:Key="Tab_Generator"      xmlns:s="clr-namespace:System;assembly=mscorlib">✨ Генератор</s:String>
+
+    <!-- ── Навігація ── -->
+    <s:String x:Key="Nav_Dashboard"      xmlns:s="clr-namespace:System;assembly=mscorlib">Головна</s:String>
+    <s:String x:Key="Nav_Play"           xmlns:s="clr-namespace:System;assembly=mscorlib">Грати</s:String>
+    <s:String x:Key="Nav_Profile"        xmlns:s="clr-namespace:System;assembly=mscorlib">Профіль</s:String>
+    <s:String x:Key="Nav_Leaderboard"    xmlns:s="clr-namespace:System;assembly=mscorlib">Рейтинг</s:String>
+    <s:String x:Key="Nav_AdminPanel"     xmlns:s="clr-namespace:System;assembly=mscorlib">Адмін-панель</s:String>
+    <s:String x:Key="Nav_SelectLevel"    xmlns:s="clr-namespace:System;assembly=mscorlib">🗺 Вибір рівня</s:String>
+    <s:String x:Key="Nav_Stats"          xmlns:s="clr-namespace:System;assembly=mscorlib">Статистика</s:String>
+
+    <!-- ── Системні повідомлення ── -->
+    <s:String x:Key="Msg_Loading"        xmlns:s="clr-namespace:System;assembly=mscorlib">Завантаження...</s:String>
+    <s:String x:Key="Msg_NoData"         xmlns:s="clr-namespace:System;assembly=mscorlib">Нічого не знайдено</s:String>
+    <s:String x:Key="Msg_DialogOk"       xmlns:s="clr-namespace:System;assembly=mscorlib">OK</s:String>
+    <s:String x:Key="Msg_ConfirmDelete"  xmlns:s="clr-namespace:System;assembly=mscorlib">Ви впевнені, що хочете видалити?</s:String>
+
+    <!-- ── Головоломки ── -->
+    <s:String x:Key="Puzzle_Title"       xmlns:s="clr-namespace:System;assembly=mscorlib">🔐 Ворота заблоковано!</s:String>
+    <s:String x:Key="Puzzle_Prompt"      xmlns:s="clr-namespace:System;assembly=mscorlib">Розв'яжи задачу щоб пройти:</s:String>
+    <s:String x:Key="Puzzle_YourAnswer"  xmlns:s="clr-namespace:System;assembly=mscorlib">Твоя відповідь:</s:String>
+    <s:String x:Key="Puzzle_Placeholder" xmlns:s="clr-namespace:System;assembly=mscorlib">Введи число...</s:String>
+
+    <!-- ── Довідка ── -->
+    <s:String x:Key="Help_Title"         xmlns:s="clr-namespace:System;assembly=mscorlib">📖 Правила гри</s:String>
+    <s:String x:Key="Help_Text"          xmlns:s="clr-namespace:System;assembly=mscorlib">🎮 MathMaze — Лабіринт Знань&#10;&#10;• Рухайся стрілками або WASD&#10;• ❓ — математичні ворота: розв'яжи задачу щоб пройти&#10;• 🗝 — підбери ключ щоб відчинити 🔒 двері&#10;• 🏁 — досягни фінішу&#10;• F1 — ця довідка | Esc — назад | Enter — підтвердити</s:String>
+
+    <!-- ── Тема / мова ── -->
+    <s:String x:Key="Theme_Dark"         xmlns:s="clr-namespace:System;assembly=mscorlib">🌙 Темна</s:String>
+    <s:String x:Key="Theme_Light"        xmlns:s="clr-namespace:System;assembly=mscorlib">☀️ Світла</s:String>
+    <s:String x:Key="Lang_UA"            xmlns:s="clr-namespace:System;assembly=mscorlib">🇺🇦 UA</s:String>
+    <s:String x:Key="Lang_EN"            xmlns:s="clr-namespace:System;assembly=mscorlib">🇬🇧 EN</s:String>
+    <s:String x:Key="Lang_UA_ToolTip"    xmlns:s="clr-namespace:System;assembly=mscorlib">Українська мова</s:String>
+    <s:String x:Key="Lang_EN_ToolTip"    xmlns:s="clr-namespace:System;assembly=mscorlib">Англійська мова</s:String>
+
+    <!-- ── Колонки таблиці ── -->
+    <s:String x:Key="Col_Login"          xmlns:s="clr-namespace:System;assembly=mscorlib">Логін</s:String>
+    <s:String x:Key="Col_Role"           xmlns:s="clr-namespace:System;assembly=mscorlib">Роль</s:String>
+    <s:String x:Key="Col_AgeGroup"       xmlns:s="clr-namespace:System;assembly=mscorlib">Вікова група</s:String>
+    <s:String x:Key="Col_TotalScore"     xmlns:s="clr-namespace:System;assembly=mscorlib">Загальний рахунок</s:String>
+    <s:String x:Key="Col_CreatedAt"      xmlns:s="clr-namespace:System;assembly=mscorlib">Дата реєстрації</s:String>
+    <s:String x:Key="Col_LevelName"      xmlns:s="clr-namespace:System;assembly=mscorlib">Назва рівня</s:String>
+    <s:String x:Key="Col_GridSize"       xmlns:s="clr-namespace:System;assembly=mscorlib">Розмір сітки</s:String>
+    <s:String x:Key="Col_Reward"         xmlns:s="clr-namespace:System;assembly=mscorlib">Нагорода</s:String>
+    <s:String x:Key="Col_Question"       xmlns:s="clr-namespace:System;assembly=mscorlib">Запитання</s:String>
+    <s:String x:Key="Col_Answer"         xmlns:s="clr-namespace:System;assembly=mscorlib">Відповідь</s:String>
+    <s:String x:Key="Col_Difficulty"     xmlns:s="clr-namespace:System;assembly=mscorlib">Складність</s:String>
+    <s:String x:Key="Col_Points"         xmlns:s="clr-namespace:System;assembly=mscorlib">Бали</s:String>
+
+    <!-- ── Вікові групи ── -->
+    <s:String x:Key="AgeGroup_Kids"      xmlns:s="clr-namespace:System;assembly=mscorlib">Діти (6–10)</s:String>
+    <s:String x:Key="AgeGroup_Teens"     xmlns:s="clr-namespace:System;assembly=mscorlib">Підлітки (11–16)</s:String>
+    <s:String x:Key="AgeGroup_Adults"    xmlns:s="clr-namespace:System;assembly=mscorlib">Дорослі (17+)</s:String>
+
+    <!-- ── Ролі ── -->
+    <s:String x:Key="Role_Player"        xmlns:s="clr-namespace:System;assembly=mscorlib">Гравець</s:String>
+    <s:String x:Key="Role_Admin"         xmlns:s="clr-namespace:System;assembly=mscorlib">Адміністратор</s:String>
+
+    <!-- ── Головне вікно ── -->
+    <s:String x:Key="App_Title"          xmlns:s="clr-namespace:System;assembly=mscorlib">MathMaze: Лабіринт Знань</s:String>
+    <s:String x:Key="Main_AppIcon"       xmlns:s="clr-namespace:System;assembly=mscorlib">🧩</s:String>
+    <s:String x:Key="Main_AppName"       xmlns:s="clr-namespace:System;assembly=mscorlib">MathMaze</s:String>
+    <s:String x:Key="Main_AppSubtitle"   xmlns:s="clr-namespace:System;assembly=mscorlib">Лабіринт Знань</s:String>
+
+    <!-- ── Dashboard ── -->
+    <s:String x:Key="Dashboard_Title"         xmlns:s="clr-namespace:System;assembly=mscorlib">Ласкаво просимо!</s:String>
+    <s:String x:Key="Dashboard_Subtitle"      xmlns:s="clr-namespace:System;assembly=mscorlib">Твій прогрес та результати</s:String>
+    <s:String x:Key="Dashboard_WelcomePrefix" xmlns:s="clr-namespace:System;assembly=mscorlib">Вітаю, </s:String>
+    <s:String x:Key="Dashboard_Profile"       xmlns:s="clr-namespace:System;assembly=mscorlib">Профіль</s:String>
+    <s:String x:Key="Dashboard_QuickStart"    xmlns:s="clr-namespace:System;assembly=mscorlib">Готовий до нового лабіринту?</s:String>
+    <s:String x:Key="Dashboard_QuickStartText" xmlns:s="clr-namespace:System;assembly=mscorlib">Обери доступний рівень, розв'язуй задачі й збирай бали за проходження.</s:String>
+    <s:String x:Key="Dashboard_PlayNow"       xmlns:s="clr-namespace:System;assembly=mscorlib">Почати гру</s:String>
+    <s:String x:Key="Dashboard_TotalScore"    xmlns:s="clr-namespace:System;assembly=mscorlib">Загальний рахунок</s:String>
+    <s:String x:Key="Dashboard_AvailableLevels" xmlns:s="clr-namespace:System;assembly=mscorlib">Доступні рівні</s:String>
+    <s:String x:Key="Dashboard_CompletedLevels" xmlns:s="clr-namespace:System;assembly=mscorlib">Пройдені рівні</s:String>
+    <s:String x:Key="Dashboard_BestScore"     xmlns:s="clr-namespace:System;assembly=mscorlib">Найкращий результат</s:String>
+    <s:String x:Key="Dashboard_Role"          xmlns:s="clr-namespace:System;assembly=mscorlib">Роль</s:String>
+    <s:String x:Key="Dashboard_AgeGroup"      xmlns:s="clr-namespace:System;assembly=mscorlib">Вікова група</s:String>
+    <s:String x:Key="Dashboard_PlayedSessions" xmlns:s="clr-namespace:System;assembly=mscorlib">Зіграно сесій</s:String>
+    <s:String x:Key="Dashboard_StatsTitle"    xmlns:s="clr-namespace:System;assembly=mscorlib">Прогрес навчання</s:String>
+    <s:String x:Key="Dashboard_StatsSubtitle" xmlns:s="clr-namespace:System;assembly=mscorlib">Короткий зріз результатів за всіма зіграними сесіями.</s:String>
+    <s:String x:Key="Dashboard_Progress"      xmlns:s="clr-namespace:System;assembly=mscorlib">Прогрес рівнів</s:String>
+    <s:String x:Key="Dashboard_PercentSuffix" xmlns:s="clr-namespace:System;assembly=mscorlib">%</s:String>
+    <s:String x:Key="Dashboard_LastScore"     xmlns:s="clr-namespace:System;assembly=mscorlib">Останній рахунок</s:String>
+    <s:String x:Key="Dashboard_Achievements"  xmlns:s="clr-namespace:System;assembly=mscorlib">Мої досягнення 🏆</s:String>
+    <s:String x:Key="Dashboard_NoAchievements" xmlns:s="clr-namespace:System;assembly=mscorlib">Досягнень поки немає. Грай, щоб розблокувати!</s:String>
+
+    <!-- ── Авторизація ── -->
+    <s:String x:Key="Auth_Or"            xmlns:s="clr-namespace:System;assembly=mscorlib">або</s:String>
+    <s:String x:Key="Auth_CreateAccount" xmlns:s="clr-namespace:System;assembly=mscorlib">Створити обліковий запис</s:String>
+    <s:String x:Key="Auth_HaveAccount"   xmlns:s="clr-namespace:System;assembly=mscorlib">Вже маю обліковий запис</s:String>
+    <s:String x:Key="Register_Title"     xmlns:s="clr-namespace:System;assembly=mscorlib">Реєстрація</s:String>
+    <s:String x:Key="Register_Subtitle"  xmlns:s="clr-namespace:System;assembly=mscorlib">Створи свій обліковий запис</s:String>
+
+    <!-- ── Вибір рівня ── -->
+    <s:String x:Key="LevelSelect_Greeting"       xmlns:s="clr-namespace:System;assembly=mscorlib">Привіт, </s:String>
+    <s:String x:Key="LevelSelect_Subtitle"       xmlns:s="clr-namespace:System;assembly=mscorlib">Обери рівень та розпочни гру</s:String>
+    <s:String x:Key="LevelSelect_TotalScorePrefix" xmlns:s="clr-namespace:System;assembly=mscorlib">Загальний рахунок: </s:String>
+    <s:String x:Key="LevelSelect_Progress"       xmlns:s="clr-namespace:System;assembly=mscorlib">Мій прогрес</s:String>
+    <s:String x:Key="LevelSelect_NoLevels"       xmlns:s="clr-namespace:System;assembly=mscorlib">Немає доступних рівнів для вашої вікової групи</s:String>
+    <s:String x:Key="LevelSelect_Selected"       xmlns:s="clr-namespace:System;assembly=mscorlib">Обрано: </s:String>
+    <s:String x:Key="LevelSelect_StartGame"      xmlns:s="clr-namespace:System;assembly=mscorlib">Розпочати гру</s:String>
+
+    <!-- ── Адмін ── -->
+    <s:String x:Key="Admin_Subtitle"     xmlns:s="clr-namespace:System;assembly=mscorlib">Управляй даними гри</s:String>
+    <s:String x:Key="Admin_GenTitle"     xmlns:s="clr-namespace:System;assembly=mscorlib">Генератор рівнів</s:String>
+    <s:String x:Key="Admin_GenSubtitle"  xmlns:s="clr-namespace:System;assembly=mscorlib">Автоматична генерація лабіринту алгоритмом Recursive Backtracker</s:String>
+
+    <!-- ── Пейджинг ── -->
+    <s:String x:Key="Pager_Prev"         xmlns:s="clr-namespace:System;assembly=mscorlib">◀</s:String>
+    <s:String x:Key="Pager_Next"         xmlns:s="clr-namespace:System;assembly=mscorlib">▶</s:String>
+
+    <!-- ── Гра ── -->
+    <s:String x:Key="Maze_Stats"         xmlns:s="clr-namespace:System;assembly=mscorlib">📊 Статистика</s:String>
+    <s:String x:Key="Maze_Controls"      xmlns:s="clr-namespace:System;assembly=mscorlib">🎮 Керування</s:String>
+    <s:String x:Key="Maze_Legend"        xmlns:s="clr-namespace:System;assembly=mscorlib">📖 Легенда</s:String>
+    <s:String x:Key="Move_Up"            xmlns:s="clr-namespace:System;assembly=mscorlib">↑</s:String>
+    <s:String x:Key="Move_Left"          xmlns:s="clr-namespace:System;assembly=mscorlib">←</s:String>
+    <s:String x:Key="Move_Right"         xmlns:s="clr-namespace:System;assembly=mscorlib">→</s:String>
+    <s:String x:Key="Move_Down"          xmlns:s="clr-namespace:System;assembly=mscorlib">↓</s:String>
+    <s:String x:Key="Legend_Player"      xmlns:s="clr-namespace:System;assembly=mscorlib"> — Гравець</s:String>
+    <s:String x:Key="Legend_Puzzle"      xmlns:s="clr-namespace:System;assembly=mscorlib"> — Задача</s:String>
+    <s:String x:Key="Legend_Finish"      xmlns:s="clr-namespace:System;assembly=mscorlib"> — Фініш</s:String>
+    <s:String x:Key="Legend_Key"         xmlns:s="clr-namespace:System;assembly=mscorlib"> — Ключ</s:String>
+    <s:String x:Key="Legend_Door"        xmlns:s="clr-namespace:System;assembly=mscorlib"> — Замкнені двері</s:String>
+
+    <!-- ── Іконки ── -->
+    <s:String x:Key="Icon_Play"          xmlns:s="clr-namespace:System;assembly=mscorlib">▶</s:String>
+    <s:String x:Key="Icon_Stats"         xmlns:s="clr-namespace:System;assembly=mscorlib">📊</s:String>
+    <s:String x:Key="Icon_Admin"         xmlns:s="clr-namespace:System;assembly=mscorlib">⚙</s:String>
+    <s:String x:Key="Icon_Logout"        xmlns:s="clr-namespace:System;assembly=mscorlib">⏻</s:String>
+    <s:String x:Key="Icon_Score"         xmlns:s="clr-namespace:System;assembly=mscorlib">★</s:String>
+    <s:String x:Key="Icon_Level"         xmlns:s="clr-namespace:System;assembly=mscorlib">▦</s:String>
+    <s:String x:Key="Icon_Completed"     xmlns:s="clr-namespace:System;assembly=mscorlib">✓</s:String>
+    <s:String x:Key="Icon_Best"          xmlns:s="clr-namespace:System;assembly=mscorlib">◆</s:String>
+    <s:String x:Key="Icon_User"          xmlns:s="clr-namespace:System;assembly=mscorlib">👤</s:String>
+    <s:String x:Key="Icon_Key"           xmlns:s="clr-namespace:System;assembly=mscorlib">🔑</s:String>
+    <s:String x:Key="Icon_Lock"          xmlns:s="clr-namespace:System;assembly=mscorlib">🔒</s:String>
+    <s:String x:Key="Icon_Register"      xmlns:s="clr-namespace:System;assembly=mscorlib">📝</s:String>
+    <s:String x:Key="Icon_Wave"          xmlns:s="clr-namespace:System;assembly=mscorlib">👋</s:String>
+    <s:String x:Key="Icon_Kids"          xmlns:s="clr-namespace:System;assembly=mscorlib">🧒</s:String>
+    <s:String x:Key="Icon_Teens"         xmlns:s="clr-namespace:System;assembly=mscorlib">🧑</s:String>
+    <s:String x:Key="Icon_Adults"        xmlns:s="clr-namespace:System;assembly=mscorlib">👨</s:String>
+    <s:String x:Key="Icon_Trophy"        xmlns:s="clr-namespace:System;assembly=mscorlib">🏆</s:String>
+    <s:String x:Key="Icon_Time"          xmlns:s="clr-namespace:System;assembly=mscorlib">⏱</s:String>
+    <s:String x:Key="Icon_Moves"         xmlns:s="clr-namespace:System;assembly=mscorlib">👣</s:String>
+    <s:String x:Key="Icon_Home"          xmlns:s="clr-namespace:System;assembly=mscorlib">🏠</s:String>
+    <s:String x:Key="Icon_Profile"       xmlns:s="clr-namespace:System;assembly=mscorlib">👤</s:String>
+    <s:String x:Key="Icon_Leaderboard"   xmlns:s="clr-namespace:System;assembly=mscorlib">🏅</s:String>
+    <s:String x:Key="Icon_Settings"      xmlns:s="clr-namespace:System;assembly=mscorlib">⚙️</s:String>
+    <s:String x:Key="Icon_Spinner"       xmlns:s="clr-namespace:System;assembly=mscorlib">⏳</s:String>
+    <s:String x:Key="Legend_PlayerIcon"  xmlns:s="clr-namespace:System;assembly=mscorlib">🧑</s:String>
+    <s:String x:Key="Legend_PuzzleIcon"  xmlns:s="clr-namespace:System;assembly=mscorlib">❓</s:String>
+    <s:String x:Key="Legend_FinishIcon"  xmlns:s="clr-namespace:System;assembly=mscorlib">🏁</s:String>
+    <s:String x:Key="Legend_KeyIcon"     xmlns:s="clr-namespace:System;assembly=mscorlib">🗝</s:String>
+    <s:String x:Key="Legend_DoorIcon"    xmlns:s="clr-namespace:System;assembly=mscorlib">🔒</s:String>
+
+    <!-- ── Редактор лабіринтів ── -->
+    <s:String x:Key="Tab_Editor"          xmlns:s="clr-namespace:System;assembly=mscorlib">🗺 Редактор</s:String>
+    <s:String x:Key="Editor_Title"        xmlns:s="clr-namespace:System;assembly=mscorlib">Редактор лабіринтів</s:String>
+    <s:String x:Key="Editor_Subtitle"     xmlns:s="clr-namespace:System;assembly=mscorlib">Клікай на клітинки для зміни типу — S→G→P→K→D→W→ порожньо</s:String>
+    <s:String x:Key="Editor_BtnNew"       xmlns:s="clr-namespace:System;assembly=mscorlib">+ Новий</s:String>
+    <s:String x:Key="Editor_BtnFillBorder" xmlns:s="clr-namespace:System;assembly=mscorlib">Залити межі стінами</s:String>
+    <s:String x:Key="Editor_BtnClear"     xmlns:s="clr-namespace:System;assembly=mscorlib">Очистити сітку</s:String>
+    <s:String x:Key="Editor_Properties"   xmlns:s="clr-namespace:System;assembly=mscorlib">Властивості рівня</s:String>
+    <s:String x:Key="Editor_Legend"       xmlns:s="clr-namespace:System;assembly=mscorlib">Легенда кліків</s:String>
+    <s:String x:Key="Editor_LegendWall"   xmlns:s="clr-namespace:System;assembly=mscorlib">W — Стіна</s:String>
+    <s:String x:Key="Editor_LegendStart"  xmlns:s="clr-namespace:System;assembly=mscorlib">S — Старт</s:String>
+    <s:String x:Key="Editor_LegendGoal"   xmlns:s="clr-namespace:System;assembly=mscorlib">G — Фініш</s:String>
+    <s:String x:Key="Editor_LegendPuzzle" xmlns:s="clr-namespace:System;assembly=mscorlib">P — Математичні ворота</s:String>
+    <s:String x:Key="Editor_LegendKey"    xmlns:s="clr-namespace:System;assembly=mscorlib">K — Ключ</s:String>
+    <s:String x:Key="Editor_LegendDoor"   xmlns:s="clr-namespace:System;assembly=mscorlib">D — Замкнені двері</s:String>
+    <s:String x:Key="Editor_LegendEmpty"  xmlns:s="clr-namespace:System;assembly=mscorlib">  — Порожньо (прохід)</s:String>
+
+    <!-- ── Про програму ── -->
+    <s:String x:Key="About_Title"         xmlns:s="clr-namespace:System;assembly=mscorlib">Про програму</s:String>
+    <s:String x:Key="About_Version"       xmlns:s="clr-namespace:System;assembly=mscorlib">Версія</s:String>
+    <s:String x:Key="About_Build"         xmlns:s="clr-namespace:System;assembly=mscorlib">Рік</s:String>
+    <s:String x:Key="About_DotNet"        xmlns:s="clr-namespace:System;assembly=mscorlib">.NET Runtime</s:String>
+    <s:String x:Key="About_DescTitle"     xmlns:s="clr-namespace:System;assembly=mscorlib">Опис</s:String>
+    <s:String x:Key="About_Desc"          xmlns:s="clr-namespace:System;assembly=mscorlib">MathMaze — освітня гра-лабіринт. Проходь рівні, розв'язуй математичні задачі, збирай бали та досягнення. Підтримує вікові групи: Діти, Підлітки, Дорослі.</s:String>
+    <s:String x:Key="About_KeysTitle"     xmlns:s="clr-namespace:System;assembly=mscorlib">Клавіші керування</s:String>
+    <!-- ── Математичний факт дня ── -->
+    <s:String x:Key="Dashboard_DailyFactTitle"   xmlns:s="clr-namespace:System;assembly=mscorlib">Математичний факт дня 💡</s:String>
+    <s:String x:Key="MathFact_0" xmlns:s="clr-namespace:System;assembly=mscorlib">Число 0 було винайдено в стародавній Індії математиком Аріабхатою та символізувало порожнечу.</s:String>
+    <s:String x:Key="MathFact_1" xmlns:s="clr-namespace:System;assembly=mscorlib">Слово 'сто' походить від староскандинавського 'hundrath', що насправді означало 120, а не 100!</s:String>
+    <s:String x:Key="MathFact_2" xmlns:s="clr-namespace:System;assembly=mscorlib">Золотий перетин (число Фі) становить приблизно 1.618 і зустрічається в усьому: від раковин равликів до галактик.</s:String>
+    <s:String x:Key="MathFact_3" xmlns:s="clr-namespace:System;assembly=mscorlib">Сума чисел на протилежних гранях грального кубика завжди дорівнює 7.</s:String>
+    <s:String x:Key="MathFact_4" xmlns:s="clr-namespace:System;assembly=mscorlib">Число Пі (3.14159...) є ірраціональним, тобто його десятковий дріб є нескінченним і ніколи не повторюється.</s:String>
+    <s:String x:Key="MathFact_5" xmlns:s="clr-namespace:System;assembly=mscorlib">Математик Рене Декарт винайшов декартову систему координат, спостерігаючи за мухою на стелі.</s:String>
+    <s:String x:Key="MathFact_6" xmlns:s="clr-namespace:System;assembly=mscorlib">Число 9 вважається магічним: якщо помножити будь-яке число на 9, сума цифр результату завжди ділиться на 9.</s:String>
+    <s:String x:Key="MathFact_7" xmlns:s="clr-namespace:System;assembly=mscorlib">Англійське слово 'googol' (число 1 з 100 нулями) дало назву пошуковій системі Google.</s:String>
+    <s:String x:Key="MathFact_8" xmlns:s="clr-namespace:System;assembly=mscorlib">Усі трикутники мають суму внутрішніх кутів, яка дорівнює рівно 180 градусам.</s:String>
+    <s:String x:Key="MathFact_9" xmlns:s="clr-namespace:System;assembly=mscorlib">Математична теорія хаосу пояснює, як помах крил метелика в Бразилії може викликати торнадо в Техасі.</s:String>
+</ResourceDictionary>
